@@ -68,6 +68,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 </div>
 <script>
 const bank = [
+
 ["História","Que civilização construiu Machu Picchu?",["Asteca","Inca","Maia","Olmeca"],1,"Machu Picchu foi construída pelos Incas, nos Andes do atual Peru."],
 ["História","Em que ano terminou a Segunda Guerra Mundial?",["1939","1942","1945","1950"],2,"A guerra terminou em 1945."],
 ["História","Quem foi o primeiro rei de Portugal?",["D. Sancho I","D. Afonso Henriques","D. João I","D. Dinis"],1,"D. Afonso Henriques é considerado o primeiro rei de Portugal."],
@@ -145,9 +146,7 @@ const bank = [
 ["História","Que documento inglês de 1215 limitou os poderes do rei João?",["Bill of Rights","Magna Carta","Código de Hamurabi","Édito de Milão"],1,"A Magna Carta foi acordada em 1215."],
 ["Arte","Que escultor criou a estátua de David exposta na Galeria da Academia, em Florença?",["Donatello","Bernini","Michelangelo","Rodin"],2,"O David mais conhecido de Florença foi esculpido por Michelangelo."],
 ["Arte","Que movimento artístico está associado a Claude Monet?",["Cubismo","Impressionismo","Surrealismo","Dadaísmo"],1,"Claude Monet é uma das figuras centrais do Impressionismo."],
-["Arte","Qual é a técnica de pintura feita sobre gesso ainda húmido?",["Aguarela","Fresco","Gravura","Colagem"],1,"O fresco é pintado sobre uma camada de reboco húmido."],
 ["Arte","Quem pintou 'Guernica'?",["Pablo Picasso","Joan Miró","Francisco Goya","Salvador Dalí"],0,"Picasso criou Guernica em 1937, como resposta ao bombardeamento da cidade."],
-["Arte","Que arquiteto projetou a Sagrada Família de Barcelona?",["Antoni Gaudí","Frank Lloyd Wright","Le Corbusier","I. M. Pei"],0,"Antoni Gaudí dedicou grande parte da sua carreira à Sagrada Família."],
 ["Arte","Que artista neerlandês é conhecido pelas pinturas de bailarinas?",["Edgar Degas","Paul Cézanne","Henri Matisse","Paul Klee"],0,"Edgar Degas representou frequentemente bailarinas e cenas de ballet."],
 ["Arte","O que caracteriza principalmente a arte cubista?",["Perspetivas e formas geométricas fragmentadas","Uso exclusivo de paisagens","Pintura apenas a preto e branco","Representação fotográfica rigorosa"],0,"O Cubismo fragmenta formas e apresenta vários pontos de vista."],
 ["Arte","Que artista pintou o teto da Capela Sistina?",["Rafael","Michelangelo","Caravaggio","Botticelli"],1,"Michelangelo pintou o teto da Capela Sistina."],
@@ -159,7 +158,6 @@ const bank = [
 ["Geografia","Que país tem a forma aproximada de uma bota?",["Grécia","Itália","Croácia","Portugal"],1,"A península Itálica é frequentemente comparada a uma bota."],
 ["Geografia","Em que país se encontra a cidade de Petra?",["Jordânia","Líbano","Egito","Síria"],0,"Petra é um sítio arqueológico situado na Jordânia."],
 ["Geografia","Qual destes países não tem litoral?",["Noruega","Suíça","Espanha","Marrocos"],1,"A Suíça é um país sem saída para o mar."],
-["Ciência","Que planeta é conhecido como planeta vermelho?",["Vénus","Marte","Júpiter","Mercúrio"],1,"A superfície rica em óxidos de ferro dá a Marte a aparência avermelhada."],
 ["Ciência","Qual é a unidade SI de força?",["Joule","Watt","Newton","Pascal"],2,"A força mede-se em newtons."],
 ["Ciência","Que órgão do corpo humano produz insulina?",["Fígado","Pâncreas","Rim","Baço"],1,"A insulina é produzida por células beta do pâncreas."],
 ["Ciência","Qual é o gás mais abundante na atmosfera terrestre?",["Oxigénio","Dióxido de carbono","Azoto","Hidrogénio"],2,"O azoto representa cerca de 78% da atmosfera."],
@@ -333,27 +331,22 @@ const bank = [
 ["Cultura geral","Qual é o nome do ponto mais profundo conhecido dos oceanos?",["Fossa das Marianas","Fossa de Porto Rico","Fossa do Japão","Dorsal Mesoatlântica"],0,"A região mais profunda conhecida fica na Fossa das Marianas, no Pacífico."],
 ["Cultura geral","Que metal é líquido à temperatura ambiente habitual?",["Ferro","Mercúrio","Alumínio","Cobre"],1,"O mercúrio é um metal que permanece líquido à temperatura ambiente."],
 ["Cultura geral","Qual é o nome da galáxia onde se encontra o Sistema Solar?",["Andrómeda","Via Láctea","Triângulo","Sombrero"],1,"O Sistema Solar faz parte da galáxia Via Láctea."]
-["História","Em que ano começou a Revolução Francesa?",["1689","1815","1848","1789"],3,"A Revolução Francesa começou em 1789."],
 ["História","Que cidade foi dividida por um muro durante a Guerra Fria?",["Berlim","Praga","Viena","Varsóvia"],0,"O Muro de Berlim dividiu a cidade entre 1961 e 1989."],
 ["História","Em que ano chegou Vasco da Gama à Índia por via marítima?",["1521","1498","1415","1500"],1,"Vasco da Gama chegou a Calecute em 1498."],
 ["História","Quem liderou a independência da Índia através da resistência não violenta?",["Nelson Mandela","Aung San","Mahatma Gandhi","Jawaharlal Nehru"],2,"Gandhi tornou-se uma figura central do movimento independentista indiano."],
-["História","Qual era a capital do Império Bizantino?",["Roma","Atenas","Alexandria","Constantinopla"],3,"Constantinopla foi a capital do Império Bizantino."],
 ["História","Quem foi a primeira mulher a receber um Prémio Nobel?",["Marie Curie","Ada Lovelace","Rosalind Franklin","Lise Meitner"],0,"Marie Curie recebeu o Nobel da Física em 1903."],
 ["Geografia","Em que continente fica o Suriname?",["Europa","América do Sul","África","Ásia"],1,"O Suriname situa-se na costa norte da América do Sul."],
 ["Geografia","Qual é o maior país da América do Sul em área?",["Peru","Colômbia","Brasil","Argentina"],2,"O Brasil ocupa a maior área da América do Sul."],
 ["Geografia","Que rio atravessa a cidade de Londres?",["Sena","Reno","Danúbio","Tamisa"],3,"Londres desenvolveu-se junto ao rio Tamisa."],
 ["Geografia","Qual é o maior lago de água doce do mundo por área?",["Lago Superior","Lago Vitória","Lago Baikal","Lago Tanganica"],0,"O Lago Superior é o maior lago de água doce por superfície."],
-["Geografia","Que montanha é a mais alta de África?",["Atlas","Kilimanjaro","Monte Quénia","Ras Dashen"],1,"O Kilimanjaro, na Tanzânia, é o ponto mais alto de África."],
 ["Geografia","Em que oceano se encontram as Maldivas?",["Atlântico","Ártico","Índico","Pacífico"],2,"As Maldivas são um arquipélago no oceano Índico."],
 ["Ciência","Qual é o símbolo químico do potássio?",["P","Po","Pt","K"],3,"O símbolo K vem do nome latino kalium."],
-["Ciência","Que parte da célula contém a maior parte do material genético?",["Núcleo","Membrana","Citoplasma","Ribossoma"],0,"O núcleo contém a maior parte do ADN das células eucarióticas."],
 ["Ciência","Como se chama a passagem do estado sólido diretamente ao gasoso?",["Solidificação","Sublimação","Fusão","Condensação"],1,"A sublimação é a passagem direta de sólido para gás."],
 ["Ciência","Que planeta tem o dia mais longo em relação ao seu ano?",["Júpiter","Mercúrio","Vénus","Marte"],2,"Vénus demora mais tempo a rodar uma vez sobre si próprio do que a orbitar o Sol."],
 ["Ciência","Que gás é absorvido pelas plantas durante a fotossíntese?",["Oxigénio","Azoto","Hidrogénio","Dióxido de carbono"],3,"As plantas utilizam dióxido de carbono, água e luz na fotossíntese."],
 ["Ciência","Qual é o órgão responsável por produzir insulina?",["Pâncreas","Fígado","Rim","Baço"],0,"A insulina é produzida por células do pâncreas."],
 ["Ciência","Que escala é usada para medir a dureza dos minerais?",["Escala de Celsius","Escala de Mohs","Escala de Beaufort","Escala de Richter"],1,"A escala de Mohs compara a resistência dos minerais ao risco."],
 ["Ciência","Qual é o nome do processo pelo qual as células se dividem para formar duas células semelhantes?",["Osmose","Fermentação","Mitose","Meiose"],2,"Na mitose, uma célula origina duas células geneticamente muito semelhantes."],
-["Arte","Quem pintou A Noite Estrelada?",["Claude Monet","Pablo Picasso","Salvador Dalí","Vincent van Gogh"],3,"A obra foi pintada por Vincent van Gogh em 1889."],
 ["Arte","Em que cidade se encontra o Museu do Prado?",["Madrid","Barcelona","Sevilha","Lisboa"],0,"O Museu do Prado é um dos principais museus de Madrid."],
 ["Arte","Que artista criou a escultura O Pensador?",["Bernini","Auguste Rodin","Michelangelo","Donatello"],1,"O Pensador é uma das esculturas mais conhecidas de Auguste Rodin."],
 ["Arte","Em que país nasceu o escultor António Canova?",["França","Espanha","Grécia","Itália"],3,"Canova nasceu na República de Veneza, na atual Itália."],
@@ -367,7 +360,6 @@ const bank = [
 ["Literatura","Em que língua foi originalmente escrita A Divina Comédia?",["Italiano","Latim","Francês","Espanhol"],0,"Dante escreveu A Divina Comédia em italiano."],
 ["Cinema","Quem realizou o filme Jurassic Park de 1993?",["Tim Burton","Steven Spielberg","James Cameron","George Lucas"],1,"Jurassic Park foi realizado por Steven Spielberg."],
 ["Cinema","Qual foi a primeira longa-metragem de animação da Disney?",["Fantasia","Bambi","Branca de Neve e os Sete Anões","Pinóquio"],2,"Branca de Neve e os Sete Anões estreou em 1937."],
-["Cinema","Que atriz interpretou Hermione Granger nos filmes Harry Potter?",["Keira Knightley","Daisy Ridley","Natalie Portman","Emma Watson"],3,"Emma Watson interpretou Hermione nos oito filmes principais."],
 ["Cinema","Em que saga aparece a personagem Darth Vader?",["Star Wars","Star Trek","Matrix","O Senhor dos Anéis"],0,"Darth Vader é uma personagem central de Star Wars."],
 ["Cinema","Qual é o nome do estúdio japonês responsável por A Viagem de Chihiro?",["Sunrise","Studio Ghibli","Toei Animation","Madhouse"],1,"A Viagem de Chihiro foi produzida pelo Studio Ghibli."],
 ["Música","De que cidade eram originários os Beatles?",["Londres","Manchester","Birmingham","Liverpool"],3,"Os Beatles formaram-se em Liverpool."],
@@ -377,7 +369,6 @@ const bank = [
 ["Tecnologia","Quem é geralmente creditada como a primeira programadora da história?",["Grace Hopper","Hedy Lamarr","Katherine Johnson","Ada Lovelace"],3,"Ada Lovelace escreveu um algoritmo para a máquina analítica de Babbage."],
 ["Tecnologia","Que unidade é normalmente usada para medir a capacidade de armazenamento digital?",["Byte","Volt","Hertz","Newton"],0,"O byte é uma unidade de informação digital."],
 ["Tecnologia","O que faz um código QR?",["Carrega uma bateria sem fios","Armazena informação que pode ser lida por uma câmara","Aumenta a velocidade do processador","Protege um ecrã contra riscos"],1,"Um código QR codifica informação que pode ser lida por dispositivos."],
-["Desporto","Quantos jogadores de cada equipa estão em campo no início de um jogo de futebol?",["10","12","11","9"],2,"Cada equipa começa um jogo de futebol com onze jogadores."],
 ["Desporto","Em que modalidade se disputa a Taça Davis?",["Golfe","Râguebi","Críquete","Ténis"],3,"A Taça Davis é uma competição internacional masculina de ténis."],
 ["Desporto","Em que país nasceu o judo?",["Japão","China","Coreia do Sul","Tailândia"],0,"O judo foi desenvolvido no Japão por Jigoro Kano."],
 ["Desporto","Que peça do xadrez se move em forma de L?",["Dama","Cavalo","Bispo","Torre"],1,"O cavalo move-se duas casas numa direção e uma perpendicularmente."],
@@ -388,14 +379,11 @@ const bank = [
 ["Cultura geral","Qual é o nome do medo de espaços fechados?",["Aracnofobia","Agorafobia","Claustrofobia","Acrofobia"],2,"Claustrofobia é o medo de espaços fechados ou confinados."],
 ["Cultura geral","Que país ofereceu a Estátua da Liberdade aos Estados Unidos?",["Itália","Reino Unido","Espanha","França"],3,"A França ofereceu a estátua, inaugurada em Nova Iorque em 1886."],
 ["Cultura geral","Qual é o metal líquido à temperatura ambiente mais conhecido?",["Mercúrio","Ferro","Alumínio","Cobre"],0,"O mercúrio é um metal líquido à temperatura ambiente."],
-["Cultura geral","Qual é o animal símbolo associado à WWF?",["Urso-polar","Panda-gigante","Tigre","Lobo"],1,"O panda-gigante é o símbolo mais conhecido da organização WWF."],
 ["História","Qual era a principal cidade da civilização minoica?",["Cnossos","Tebas","Esparta","Cartago"],0,"Cnossos, na ilha de Creta, foi um importante centro minoico."]
 ["História","Que imperador romano mandou construir uma grande muralha no norte da Britânia?",["Augusto","Trajano","Adriano","Nero"],2,"A Muralha de Adriano foi construída durante o reinado do imperador Adriano."]
 ["História","Qual foi a cidade soterrada pela erupção do Vesúvio em 79 d.C.?",["Atenas","Pompeia","Tiro","Mileto"],1,"Pompeia foi coberta por materiais vulcânicos na erupção do Vesúvio."]
-["História","Que explorador português chegou à Índia por via marítima em 1498?",["Pedro Álvares Cabral","Bartolomeu Dias","Vasco da Gama","Diogo Cão"],2,"Vasco da Gama chegou a Calecute, na Índia, em 1498."]
 ["História","Qual foi a primeira capital do Brasil colonial?",["Rio de Janeiro","Salvador","Brasília","São Paulo"],1,"Salvador foi a primeira capital do Brasil colonial."]
 ["História","Que civilização antiga construiu a cidade de Petra?",["Nabateus","Fenícios","Hititas","Persas"],0,"Petra foi desenvolvida pelos Nabateus, no atual território da Jordânia."]
-["Arte","Que pintor espanhol criou a obra 'Las Meninas'?",["Francisco Goya","Diego Velázquez","El Greco","Joan Miró"],1,"Las Meninas é uma pintura de Diego Velázquez."]
 ["Arte","Que arquiteto brasileiro projetou muitos edifícios de Brasília?",["Oscar Niemeyer","Antoni Gaudí","Renzo Piano","Zaha Hadid"],0,"Oscar Niemeyer desenhou vários edifícios emblemáticos de Brasília."]
 ["Arte","Qual destas técnicas utiliza pequenos pontos de cor para formar uma imagem?",["Pontilhismo","Futurismo","Colagem","Afresco"],0,"O pontilhismo constrói imagens com pequenos pontos de cor."]
 ["Geografia","Em que cordilheira se situa o monte Aconcágua?",["Himalaias","Alpes","Andes","Montanhas Rochosas"],2,"O Aconcágua fica nos Andes, na Argentina."]
@@ -404,23 +392,19 @@ const bank = [
 ["Geografia","Qual é o deserto frio que ocupa grande parte da Mongólia e do norte da China?",["Atacama","Gobi","Kalahari","Namibe"],1,"O deserto de Gobi estende-se pela Mongólia e pela China."]
 ["Ciência","Que cientista formulou as três leis do movimento clássico?",["Albert Einstein","Isaac Newton","Galileu Galilei","Niels Bohr"],1,"As três leis do movimento são associadas a Isaac Newton."]
 ["Ciência","Qual é o nome do processo pelo qual um líquido passa lentamente a gás à superfície?",["Condensação","Solidificação","Evaporação","Fusão"],2,"A evaporação ocorre à superfície de um líquido."]
-["Ciência","Que partícula subatómica tem carga elétrica negativa?",["Protão","Neutrão","Eletrão","Positrão"],2,"O eletrão tem carga elétrica negativa."]
 ["Ciência","Qual é o principal gás da atmosfera terrestre?",["Oxigénio","Azoto","Dióxido de carbono","Árgon"],1,"O azoto representa cerca de 78% da atmosfera terrestre."]
 ["Ciência","Que órgão produz a bílis?",["Pâncreas","Estômago","Fígado","Rim"],2,"O fígado produz a bílis, que ajuda na digestão das gorduras."]
 ["Ciência","Qual é a unidade SI de energia?",["Watt","Joule","Newton","Volt"],1,"A energia mede-se em joules no Sistema Internacional."]
 ["Ciência","Que tipo de rocha se forma pelo arrefecimento do magma?",["Sedimentar","Metamórfica","Ígnea","Calcária"],2,"As rochas ígneas formam-se quando o magma ou a lava arrefecem."]
 ["Ciência","Qual é a molécula que transporta informação genética?",["ATP","ADN","Glicose","Hemoglobina"],1,"O ADN contém a informação genética dos seres vivos."]
 ["Ciência","Que planeta do Sistema Solar tem os anéis mais conhecidos?",["Marte","Saturno","Mercúrio","Vénus"],1,"Saturno é conhecido pelo seu sistema de anéis muito visível."]
-["Ciência","Qual é o metal líquido à temperatura ambiente?",["Ferro","Mercúrio","Alumínio","Cobre"],1,"O mercúrio é líquido à temperatura ambiente habitual."]
 ["Ciência","Que instrumento mede a pressão atmosférica?",["Termómetro","Barómetro","Higrómetro","Anemómetro"],1,"O barómetro mede a pressão atmosférica."]
 ["Ciência","Qual é a camada da atmosfera onde ocorre a maior parte dos fenómenos meteorológicos?",["Estratosfera","Mesosfera","Troposfera","Termosfera"],2,"A maioria dos fenómenos meteorológicos ocorre na troposfera."]
-["Ciência","Que vitamina é produzida na pele com ajuda da luz solar?",["Vitamina A","Vitamina B12","Vitamina C","Vitamina D"],3,"A exposição solar permite à pele produzir vitamina D."]
 ["Literatura","Qual é o apelido da família central de 'Os Maias'?",["Albuquerque","Maia","Baltar","Sampaio"],1,"Os Maias, de Eça de Queirós, acompanha a família Maia."]
 ["Literatura","Que escritor criou a personagem Dom Quixote?",["Lope de Vega","Miguel de Cervantes","Federico García Lorca","Pablo Neruda"],1,"Dom Quixote foi escrito por Miguel de Cervantes."]
 ["Literatura","Que poeta português escreveu 'Ode Marítima'?",["Alberto Caeiro","Álvaro de Campos","Ricardo Reis","Mário de Sá-Carneiro"],1,"Ode Marítima é um poema atribuído ao heterónimo Álvaro de Campos."]
 ["Cinema","Em que filme aparece a personagem Dorothy Gale?",["Mary Poppins","O Feiticeiro de Oz","Alice no País das Maravilhas","Matilda"],1,"Dorothy é a protagonista de O Feiticeiro de Oz."]
 ["Cinema","Que ator interpretou Jack Sparrow na saga Piratas das Caraíbas?",["Orlando Bloom","Johnny Depp","Tom Cruise","Hugh Jackman"],1,"Johnny Depp interpreta Jack Sparrow."]
-["Música","Qual é o compositor da ópera 'A Flauta Mágica'?",["Ludwig van Beethoven","Wolfgang Amadeus Mozart","Giuseppe Verdi","Johann Sebastian Bach"],1,"A Flauta Mágica é uma ópera de Mozart."]
 ["Música","De que país era o compositor Frédéric Chopin?",["Polónia","Áustria","Alemanha","Rússia"],0,"Chopin nasceu na Polónia e desenvolveu grande parte da carreira em França."]
 ["Tecnologia","Que linguagem é frequentemente usada para estruturar páginas web?",["HTML","SQL","C","Bash"],0,"HTML define a estrutura e o conteúdo das páginas web."]
 ["Tecnologia","O que significa a sigla CPU?",["Central Processing Unit","Computer Personal Utility","Core Program Upload","Central Power User"],0,"CPU significa Unidade Central de Processamento."]
