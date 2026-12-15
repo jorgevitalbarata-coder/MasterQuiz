@@ -41,7 +41,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 <header><div class="brand"><div class="logo">✦</div>MasterQuiz</div><div class="tag">🧠 Aprende. Descobre. Joga.</div></header>
 <section class="hero"><div class="eyebrow">✦ Desafio de conhecimento</div><h1>Quanto sabes sobre <span>o mundo?</span></h1><p>História, arte, ciência, geografia e muito mais. Uma pergunta de cada vez — só tu contra o conhecimento.</p>
 <div class="stats"><div class="stat"><strong id="totalStat">329</strong><small>Perguntas disponíveis</small></div><div class="stat"><strong id="scoreStat">0</strong><small>Pontos</small></div><div class="stat"><strong id="streakStat">0</strong><small>Sequência</small></div></div></section>
-<section class="intro" id="intro"><div class="intro-icon">🎯</div><h2>Pronto para o desafio?</h2><p>As perguntas aparecem apenas quando começares. Cada ronda escolhe perguntas aleatórias, sem repetir nenhuma até esgotar a lista.</p><button class="primary" id="startBtn">Começar quiz</button><div class="pool-note" id="poolNote">329 perguntas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa</div></section>
+<section class="intro" id="intro"><div class="intro-icon">🎯</div><h2>Pronto para o desafio?</h2><p>As perguntas aparecem apenas quando começares. Cada ronda escolhe perguntas aleatórias, sem repetir nenhuma até esgotar a lista.</p><button class="primary" id="startBtn">Começar quiz</button><div class="pool-note" id="poolNote">321 perguntas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa</div></section>
 <main class="game hidden" id="game">
 <section class="quiz">
 <div id="playArea">
@@ -145,17 +145,12 @@ const bank = [
 ["Arte","Que artista pintou o teto da Capela Sistina?",["Rafael","Michelangelo","Caravaggio","Botticelli"],1,"Michelangelo pintou o teto da Capela Sistina."],
 ["Arte","Qual destas obras é de Sandro Botticelli?",["O Nascimento de Vénus","A Persistência da Memória","O Grito","A Ronda da Noite"],0,"O Nascimento de Vénus é uma obra célebre de Botticelli."],
 ["Arte","Que material é tradicionalmente usado na escultura de bronze?",["Argila cozida apenas","Uma liga metálica sobretudo de cobre e estanho","Mármore moído","Papel prensado"],1,"O bronze é uma liga metálica composta principalmente por cobre e estanho."],
-["Geografia","Qual é o maior oceano da Terra?",["Atlântico","Índico","Pacífico","Ártico"],2,"O oceano Pacífico é o maior dos oceanos."],
-["Geografia","Qual é a capital da Austrália?",["Sydney","Melbourne","Canberra","Perth"],2,"Canberra é a capital da Austrália."],
 ["Geografia","Em que continente fica o deserto do Atacama?",["África","América do Sul","Ásia","Oceânia"],1,"O Atacama situa-se no norte do Chile, na América do Sul."],
 ["Geografia","Que rio atravessa a cidade de Lisboa?",["Douro","Mondego","Tejo","Sado"],2,"Lisboa situa-se junto ao estuário do rio Tejo."],
 ["Geografia","Qual é a montanha mais alta de África?",["Monte Quénia","Kilimanjaro","Atlas","Ruwenzori"],1,"O Kilimanjaro, na Tanzânia, é o ponto mais alto de África."],
 ["Geografia","Que país tem a forma aproximada de uma bota?",["Grécia","Itália","Croácia","Portugal"],1,"A península Itálica é frequentemente comparada a uma bota."],
-["Geografia","Qual é a capital do Canadá?",["Toronto","Vancouver","Ottawa","Montreal"],2,"Ottawa é a capital do Canadá."],
 ["Geografia","Em que país se encontra a cidade de Petra?",["Jordânia","Líbano","Egito","Síria"],0,"Petra é um sítio arqueológico situado na Jordânia."],
 ["Geografia","Qual destes países não tem litoral?",["Noruega","Suíça","Espanha","Marrocos"],1,"A Suíça é um país sem saída para o mar."],
-["Geografia","Que linha imaginária divide a Terra em hemisférios Norte e Sul?",["Trópico de Câncer","Meridiano de Greenwich","Equador","Círculo Polar Ártico"],2,"O Equador corresponde à latitude zero."],
-["Ciência","Qual é o símbolo químico do ouro?",["Ag","Au","Fe","Go"],1,"Au deriva do nome latino aurum."],
 ["Ciência","Que planeta é conhecido como planeta vermelho?",["Vénus","Marte","Júpiter","Mercúrio"],1,"A superfície rica em óxidos de ferro dá a Marte a aparência avermelhada."],
 ["Ciência","Qual é a unidade SI de força?",["Joule","Watt","Newton","Pascal"],2,"A força mede-se em newtons."],
 ["Ciência","Que órgão do corpo humano produz insulina?",["Fígado","Pâncreas","Rim","Baço"],1,"A insulina é produzida por células beta do pâncreas."],
@@ -353,10 +348,8 @@ const bank = [
 ["Arte","Quem pintou A Noite Estrelada?",["Claude Monet","Pablo Picasso","Salvador Dalí","Vincent van Gogh"],3,"A obra foi pintada por Vincent van Gogh em 1889."],
 ["Arte","Em que cidade se encontra o Museu do Prado?",["Madrid","Barcelona","Sevilha","Lisboa"],0,"O Museu do Prado é um dos principais museus de Madrid."],
 ["Arte","Que artista criou a escultura O Pensador?",["Bernini","Auguste Rodin","Michelangelo","Donatello"],1,"O Pensador é uma das esculturas mais conhecidas de Auguste Rodin."],
-["Arte","Quem pintou Guernica?",["Francisco Goya","Diego Velázquez","Pablo Picasso","Joan Miró"],2,"Picasso criou Guernica em 1937."],
 ["Arte","Em que país nasceu o escultor António Canova?",["França","Espanha","Grécia","Itália"],3,"Canova nasceu na República de Veneza, na atual Itália."],
 ["Arte","Qual é a técnica de impressão feita a partir de uma matriz gravada?",["Gravura","Fresco","Mosaico","Colagem"],0,"Na gravura, a imagem é transferida a partir de uma matriz preparada."],
-["Literatura","Quem escreveu Os Lusíadas?",["Gil Vicente","Luís de Camões","Fernando Pessoa","Eça de Queirós"],1,"Os Lusíadas, epopeia publicada em 1572, são da autoria de Camões."],
 ["Literatura","Que escritor criou Sherlock Holmes?",["Charles Dickens","Edgar Allan Poe","Arthur Conan Doyle","Agatha Christie"],2,"Sherlock Holmes foi criado por Arthur Conan Doyle."],
 ["Literatura","Quem escreveu A Metamorfose?",["Thomas Mann","Hermann Hesse","Albert Camus","Franz Kafka"],3,"A novela A Metamorfose foi publicada por Franz Kafka em 1915."],
 ["Literatura","Qual é o nome da terra fictícia de O Senhor dos Anéis?",["Terra Média","Nárnia","Westeros","Hogwarts"],0,"A maior parte da obra decorre na Terra Média, criada por Tolkien."],
@@ -369,7 +362,6 @@ const bank = [
 ["Cinema","Que atriz interpretou Hermione Granger nos filmes Harry Potter?",["Keira Knightley","Daisy Ridley","Natalie Portman","Emma Watson"],3,"Emma Watson interpretou Hermione nos oito filmes principais."],
 ["Cinema","Em que saga aparece a personagem Darth Vader?",["Star Wars","Star Trek","Matrix","O Senhor dos Anéis"],0,"Darth Vader é uma personagem central de Star Wars."],
 ["Cinema","Qual é o nome do estúdio japonês responsável por A Viagem de Chihiro?",["Sunrise","Studio Ghibli","Toei Animation","Madhouse"],1,"A Viagem de Chihiro foi produzida pelo Studio Ghibli."],
-["Música","Quem compôs As Quatro Estações?",["Wolfgang Amadeus Mozart","Frédéric Chopin","Antonio Vivaldi","Johann Sebastian Bach"],2,"As Quatro Estações são concertos de Antonio Vivaldi."],
 ["Música","De que cidade eram originários os Beatles?",["Londres","Manchester","Birmingham","Liverpool"],3,"Os Beatles formaram-se em Liverpool."],
 ["Música","Qual é a voz masculina mais aguda na classificação vocal tradicional?",["Tenor","Baixo","Barítono","Contrabaixo"],0,"O tenor é geralmente a categoria masculina mais aguda entre as classificações comuns."],
 ["Música","Quem compôs a ópera A Flauta Mágica?",["Wagner","Mozart","Verdi","Puccini"],1,"A Flauta Mágica é uma ópera de Wolfgang Amadeus Mozart."],
