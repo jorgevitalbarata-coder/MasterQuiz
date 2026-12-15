@@ -40,8 +40,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 <div class="shell">
 <header><div class="brand"><div class="logo">✦</div>MasterQuiz</div><div class="tag">🧠 Aprende. Descobre. Joga.</div></header>
 <section class="hero"><div class="eyebrow">✦ Desafio de conhecimento</div><h1>Quanto sabes sobre <span>o mundo?</span></h1><p>História, arte, ciência, geografia e muito mais. Uma pergunta de cada vez — só tu contra o conhecimento.</p>
-<div class="stats"><div class="stat"><strong id="totalStat">270</strong><small>Perguntas disponíveis</small></div><div class="stat"><strong id="scoreStat">0</strong><small>Pontos</small></div><div class="stat"><strong id="streakStat">0</strong><small>Sequência</small></div></div></section>
-<section class="intro" id="intro"><div class="intro-icon">🎯</div><h2>Pronto para o desafio?</h2><p>As perguntas aparecem apenas quando começares. Cada ronda escolhe perguntas aleatórias, sem repetir nenhuma até esgotar a lista.</p><button class="primary" id="startBtn">Começar quiz</button><div class="pool-note" id="poolNote">270 perguntas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa</div></section>
+<div class="stats"><div class="stat"><strong id="totalStat">329</strong><small>Perguntas disponíveis</small></div><div class="stat"><strong id="scoreStat">0</strong><small>Pontos</small></div><div class="stat"><strong id="streakStat">0</strong><small>Sequência</small></div></div></section>
+<section class="intro" id="intro"><div class="intro-icon">🎯</div><h2>Pronto para o desafio?</h2><p>As perguntas aparecem apenas quando começares. Cada ronda escolhe perguntas aleatórias, sem repetir nenhuma até esgotar a lista.</p><button class="primary" id="startBtn">Começar quiz</button><div class="pool-note" id="poolNote">329 perguntas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa</div></section>
 <main class="game hidden" id="game">
 <section class="quiz">
 <div id="playArea">
@@ -330,6 +330,65 @@ const bank = [
 ["Cultura geral","Qual é o nome do ponto mais profundo conhecido dos oceanos?",["Fossa das Marianas","Fossa de Porto Rico","Fossa do Japão","Dorsal Mesoatlântica"],0,"A região mais profunda conhecida fica na Fossa das Marianas, no Pacífico."],
 ["Cultura geral","Que metal é líquido à temperatura ambiente habitual?",["Ferro","Mercúrio","Alumínio","Cobre"],1,"O mercúrio é um metal que permanece líquido à temperatura ambiente."],
 ["Cultura geral","Qual é o nome da galáxia onde se encontra o Sistema Solar?",["Andrómeda","Via Láctea","Triângulo","Sombrero"],1,"O Sistema Solar faz parte da galáxia Via Láctea."]
+["História","Em que ano começou a Revolução Francesa?",["1689","1815","1848","1789"],3,"A Revolução Francesa começou em 1789."],
+["História","Que cidade foi dividida por um muro durante a Guerra Fria?",["Berlim","Praga","Viena","Varsóvia"],0,"O Muro de Berlim dividiu a cidade entre 1961 e 1989."],
+["História","Em que ano chegou Vasco da Gama à Índia por via marítima?",["1521","1498","1415","1500"],1,"Vasco da Gama chegou a Calecute em 1498."],
+["História","Quem liderou a independência da Índia através da resistência não violenta?",["Nelson Mandela","Aung San","Mahatma Gandhi","Jawaharlal Nehru"],2,"Gandhi tornou-se uma figura central do movimento independentista indiano."],
+["História","Qual era a capital do Império Bizantino?",["Roma","Atenas","Alexandria","Constantinopla"],3,"Constantinopla foi a capital do Império Bizantino."],
+["História","Quem foi a primeira mulher a receber um Prémio Nobel?",["Marie Curie","Ada Lovelace","Rosalind Franklin","Lise Meitner"],0,"Marie Curie recebeu o Nobel da Física em 1903."],
+["Geografia","Em que continente fica o Suriname?",["Europa","América do Sul","África","Ásia"],1,"O Suriname situa-se na costa norte da América do Sul."],
+["Geografia","Qual é o maior país da América do Sul em área?",["Peru","Colômbia","Brasil","Argentina"],2,"O Brasil ocupa a maior área da América do Sul."],
+["Geografia","Que rio atravessa a cidade de Londres?",["Sena","Reno","Danúbio","Tamisa"],3,"Londres desenvolveu-se junto ao rio Tamisa."],
+["Geografia","Qual é o maior lago de água doce do mundo por área?",["Lago Superior","Lago Vitória","Lago Baikal","Lago Tanganica"],0,"O Lago Superior é o maior lago de água doce por superfície."],
+["Geografia","Que montanha é a mais alta de África?",["Atlas","Kilimanjaro","Monte Quénia","Ras Dashen"],1,"O Kilimanjaro, na Tanzânia, é o ponto mais alto de África."],
+["Geografia","Em que oceano se encontram as Maldivas?",["Atlântico","Ártico","Índico","Pacífico"],2,"As Maldivas são um arquipélago no oceano Índico."],
+["Ciência","Qual é o símbolo químico do potássio?",["P","Po","Pt","K"],3,"O símbolo K vem do nome latino kalium."],
+["Ciência","Que parte da célula contém a maior parte do material genético?",["Núcleo","Membrana","Citoplasma","Ribossoma"],0,"O núcleo contém a maior parte do ADN das células eucarióticas."],
+["Ciência","Como se chama a passagem do estado sólido diretamente ao gasoso?",["Solidificação","Sublimação","Fusão","Condensação"],1,"A sublimação é a passagem direta de sólido para gás."],
+["Ciência","Que planeta tem o dia mais longo em relação ao seu ano?",["Júpiter","Mercúrio","Vénus","Marte"],2,"Vénus demora mais tempo a rodar uma vez sobre si próprio do que a orbitar o Sol."],
+["Ciência","Que gás é absorvido pelas plantas durante a fotossíntese?",["Oxigénio","Azoto","Hidrogénio","Dióxido de carbono"],3,"As plantas utilizam dióxido de carbono, água e luz na fotossíntese."],
+["Ciência","Qual é o órgão responsável por produzir insulina?",["Pâncreas","Fígado","Rim","Baço"],0,"A insulina é produzida por células do pâncreas."],
+["Ciência","Que escala é usada para medir a dureza dos minerais?",["Escala de Celsius","Escala de Mohs","Escala de Beaufort","Escala de Richter"],1,"A escala de Mohs compara a resistência dos minerais ao risco."],
+["Ciência","Qual é o nome do processo pelo qual as células se dividem para formar duas células semelhantes?",["Osmose","Fermentação","Mitose","Meiose"],2,"Na mitose, uma célula origina duas células geneticamente muito semelhantes."],
+["Arte","Quem pintou A Noite Estrelada?",["Claude Monet","Pablo Picasso","Salvador Dalí","Vincent van Gogh"],3,"A obra foi pintada por Vincent van Gogh em 1889."],
+["Arte","Em que cidade se encontra o Museu do Prado?",["Madrid","Barcelona","Sevilha","Lisboa"],0,"O Museu do Prado é um dos principais museus de Madrid."],
+["Arte","Que artista criou a escultura O Pensador?",["Bernini","Auguste Rodin","Michelangelo","Donatello"],1,"O Pensador é uma das esculturas mais conhecidas de Auguste Rodin."],
+["Arte","Quem pintou Guernica?",["Francisco Goya","Diego Velázquez","Pablo Picasso","Joan Miró"],2,"Picasso criou Guernica em 1937."],
+["Arte","Em que país nasceu o escultor António Canova?",["França","Espanha","Grécia","Itália"],3,"Canova nasceu na República de Veneza, na atual Itália."],
+["Arte","Qual é a técnica de impressão feita a partir de uma matriz gravada?",["Gravura","Fresco","Mosaico","Colagem"],0,"Na gravura, a imagem é transferida a partir de uma matriz preparada."],
+["Literatura","Quem escreveu Os Lusíadas?",["Gil Vicente","Luís de Camões","Fernando Pessoa","Eça de Queirós"],1,"Os Lusíadas, epopeia publicada em 1572, são da autoria de Camões."],
+["Literatura","Que escritor criou Sherlock Holmes?",["Charles Dickens","Edgar Allan Poe","Arthur Conan Doyle","Agatha Christie"],2,"Sherlock Holmes foi criado por Arthur Conan Doyle."],
+["Literatura","Quem escreveu A Metamorfose?",["Thomas Mann","Hermann Hesse","Albert Camus","Franz Kafka"],3,"A novela A Metamorfose foi publicada por Franz Kafka em 1915."],
+["Literatura","Qual é o nome da terra fictícia de O Senhor dos Anéis?",["Terra Média","Nárnia","Westeros","Hogwarts"],0,"A maior parte da obra decorre na Terra Média, criada por Tolkien."],
+["Literatura","Quem escreveu Memorial do Convento?",["Sophia de Mello Breyner","José Saramago","António Lobo Antunes","Camilo Castelo Branco"],1,"Memorial do Convento é um romance de José Saramago."],
+["Literatura","Que poeta português escreveu Mensagem?",["Antero de Quental","Cesário Verde","Fernando Pessoa","Almeida Garrett"],2,"Mensagem é uma obra poética de Fernando Pessoa."],
+["Literatura","Quem é a autora da série de livros Harry Potter?",["Suzanne Collins","Ursula K. Le Guin","Philip Pullman","J. K. Rowling"],3,"A série Harry Potter foi escrita por J. K. Rowling."],
+["Literatura","Em que língua foi originalmente escrita A Divina Comédia?",["Italiano","Latim","Francês","Espanhol"],0,"Dante escreveu A Divina Comédia em italiano."],
+["Cinema","Quem realizou o filme Jurassic Park de 1993?",["Tim Burton","Steven Spielberg","James Cameron","George Lucas"],1,"Jurassic Park foi realizado por Steven Spielberg."],
+["Cinema","Qual foi a primeira longa-metragem de animação da Disney?",["Fantasia","Bambi","Branca de Neve e os Sete Anões","Pinóquio"],2,"Branca de Neve e os Sete Anões estreou em 1937."],
+["Cinema","Que atriz interpretou Hermione Granger nos filmes Harry Potter?",["Keira Knightley","Daisy Ridley","Natalie Portman","Emma Watson"],3,"Emma Watson interpretou Hermione nos oito filmes principais."],
+["Cinema","Em que saga aparece a personagem Darth Vader?",["Star Wars","Star Trek","Matrix","O Senhor dos Anéis"],0,"Darth Vader é uma personagem central de Star Wars."],
+["Cinema","Qual é o nome do estúdio japonês responsável por A Viagem de Chihiro?",["Sunrise","Studio Ghibli","Toei Animation","Madhouse"],1,"A Viagem de Chihiro foi produzida pelo Studio Ghibli."],
+["Música","Quem compôs As Quatro Estações?",["Wolfgang Amadeus Mozart","Frédéric Chopin","Antonio Vivaldi","Johann Sebastian Bach"],2,"As Quatro Estações são concertos de Antonio Vivaldi."],
+["Música","De que cidade eram originários os Beatles?",["Londres","Manchester","Birmingham","Liverpool"],3,"Os Beatles formaram-se em Liverpool."],
+["Música","Qual é a voz masculina mais aguda na classificação vocal tradicional?",["Tenor","Baixo","Barítono","Contrabaixo"],0,"O tenor é geralmente a categoria masculina mais aguda entre as classificações comuns."],
+["Música","Quem compôs a ópera A Flauta Mágica?",["Wagner","Mozart","Verdi","Puccini"],1,"A Flauta Mágica é uma ópera de Wolfgang Amadeus Mozart."],
+["Música","Que família de instrumentos inclui o violoncelo?",["Madeiras","Percussão","Cordas","Metais"],2,"O violoncelo é um instrumento de cordas tocado com arco."],
+["Tecnologia","Quem é geralmente creditada como a primeira programadora da história?",["Grace Hopper","Hedy Lamarr","Katherine Johnson","Ada Lovelace"],3,"Ada Lovelace escreveu um algoritmo para a máquina analítica de Babbage."],
+["Tecnologia","Que unidade é normalmente usada para medir a capacidade de armazenamento digital?",["Byte","Volt","Hertz","Newton"],0,"O byte é uma unidade de informação digital."],
+["Tecnologia","O que faz um código QR?",["Carrega uma bateria sem fios","Armazena informação que pode ser lida por uma câmara","Aumenta a velocidade do processador","Protege um ecrã contra riscos"],1,"Um código QR codifica informação que pode ser lida por dispositivos."],
+["Desporto","Quantos jogadores de cada equipa estão em campo no início de um jogo de futebol?",["10","12","11","9"],2,"Cada equipa começa um jogo de futebol com onze jogadores."],
+["Desporto","Em que modalidade se disputa a Taça Davis?",["Golfe","Râguebi","Críquete","Ténis"],3,"A Taça Davis é uma competição internacional masculina de ténis."],
+["Desporto","Em que país nasceu o judo?",["Japão","China","Coreia do Sul","Tailândia"],0,"O judo foi desenvolvido no Japão por Jigoro Kano."],
+["Desporto","Que peça do xadrez se move em forma de L?",["Dama","Cavalo","Bispo","Torre"],1,"O cavalo move-se duas casas numa direção e uma perpendicularmente."],
+["Cultura geral","Qual é a moeda oficial da Suíça?",["Coroa suíça","Florim","Franco suíço","Euro"],2,"A moeda da Suíça é o franco suíço."],
+["Cultura geral","Quantos lados tem um dodecágono?",["10","8","14","12"],3,"Um dodecágono é um polígono com doze lados."],
+["Cultura geral","Qual é a língua oficial do Brasil?",["Português","Espanhol","Francês","Inglês"],0,"O português é a língua oficial do Brasil."],
+["Cultura geral","Que animal é o maior mamífero terrestre atualmente?",["Hipopótamo","Elefante-africano","Girafa","Rinoceronte-branco"],1,"O elefante-africano é o maior mamífero terrestre vivo."],
+["Cultura geral","Qual é o nome do medo de espaços fechados?",["Aracnofobia","Agorafobia","Claustrofobia","Acrofobia"],2,"Claustrofobia é o medo de espaços fechados ou confinados."],
+["Cultura geral","Que país ofereceu a Estátua da Liberdade aos Estados Unidos?",["Itália","Reino Unido","Espanha","França"],3,"A França ofereceu a estátua, inaugurada em Nova Iorque em 1886."],
+["Cultura geral","Qual é o metal líquido à temperatura ambiente mais conhecido?",["Mercúrio","Ferro","Alumínio","Cobre"],0,"O mercúrio é um metal líquido à temperatura ambiente."],
+["Cultura geral","Qual é o animal símbolo associado à WWF?",["Urso-polar","Panda-gigante","Tigre","Lobo"],1,"O panda-gigante é o símbolo mais conhecido da organização WWF."],
 ];
 const icons={"Todas":"✦","História":"🏛️","Arte":"🎨","Geografia":"🌍","Ciência":"🔬","Literatura":"📚","Cinema":"🎬","Música":"🎵","Tecnologia":"💻","Desporto":"⚽","Cultura geral":"💡"};
 const $=id=>document.getElementById(id);
