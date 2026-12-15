@@ -17,14 +17,31 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .timer-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-15px 0 25px;color:var(--muted);font-size:13px}.timer-number{font:700 18px 'Space Grotesk';color:var(--cyan);font-variant-numeric:tabular-nums}.timer-track{height:5px;flex:1;background:#ffffff12;border-radius:20px;overflow:hidden}.timer-fill{height:100%;width:100%;background:var(--cyan);border-radius:20px;transition:width 1s linear,background .2s}.timer-fill.warning{background:#ffb454}.timer-fill.danger{background:var(--red)}.question-meta{color:var(--muted);font-size:13px;margin-bottom:10px}.question{font:700 clamp(22px,3vw,30px)/1.3 'Space Grotesk',sans-serif;letter-spacing:-.6px;margin:0 0 24px;min-height:78px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{display:flex;align-items:center;gap:13px;text-align:left;min-height:68px;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:#ffffff06;color:var(--text);cursor:pointer;transition:transform .16s,border-color .16s,background .16s}.answer:hover:not(:disabled){transform:translateY(-2px);border-color:#8b7cffaa;background:#8b7cff12}.letter{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#ffffff0d;color:#aab5d1;font-weight:800;font-size:12px}.answer.correct{border-color:var(--green);background:#55d69e18}.answer.correct .letter{background:var(--green);color:#082218}.answer.wrong{border-color:var(--red);background:#ff718918}.answer.wrong .letter{background:var(--red);color:#310b15}.answer:disabled{cursor:default}.feedback{display:none;margin-top:18px;padding:14px 16px;border-radius:13px;font-size:14px;line-height:1.5}.feedback.show{display:block}.feedback.good{background:#55d69e16;border:1px solid #55d69e55;color:#b9f4d8}.feedback.bad{background:#ff718916;border:1px solid #ff718955;color:#ffc1cc}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}.hint{color:var(--muted);font-size:12px}.primary,.secondary{border:0;border-radius:12px;padding:13px 19px;font-weight:800;cursor:pointer;transition:.18s}.primary{background:linear-gradient(100deg,#8b7cff,#5d9ef4);color:white;box-shadow:0 8px 24px #766aff40}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary:disabled{opacity:.35;cursor:not-allowed;transform:none}.secondary{background:#ffffff0b;color:#cbd3e8;border:1px solid var(--line)}.secondary:hover{background:#ffffff14}.result{display:none;text-align:center;padding:35px 10px}.result.show{display:block}.result-icon{font-size:54px}.result h2{font:700 34px 'Space Grotesk';margin:12px 0}.result p{color:var(--muted);line-height:1.6}.result-score{font:700 48px 'Space Grotesk';color:var(--cyan);margin:18px 0}.hidden{display:none!important}
 @media(max-width:760px){.quiz{min-height:0}.hero{margin-bottom:22px}header{margin-bottom:28px}}
 @media(max-width:520px){.shell{width:min(100% - 22px,1080px);padding-top:16px}.tag{font-size:11px}.brand{font-size:19px}.answers{grid-template-columns:1fr;gap:9px}.answer{min-height:58px}.stats{gap:7px}.stat{padding:10px 5px}.stat strong{font-size:19px}.stat small{font-size:9px}.quiz{padding:19px}.bottom{align-items:stretch;flex-direction:column-reverse}.bottom button{width:100%}.hint{text-align:center}}
+
+/* Ajuste de ecrã: durante a ronda, a área do jogo ocupa o espaço disponível. */
+@media (min-width:761px){
+ body.playing{min-height:100vh;overflow:hidden}
+ body.playing .shell{height:100vh;min-height:0;padding:14px 0 16px;display:flex;flex-direction:column}
+ body.playing header{margin-bottom:10px;flex:0 0 auto}
+ body.playing .hero{display:none}
+ body.playing .game{width:100%;max-width:900px;flex:1;min-height:0;display:flex;align-items:stretch}
+ body.playing .quiz{width:100%;min-height:0;padding:clamp(16px,2.4vh,26px);display:flex;flex-direction:column;justify-content:center}
+ body.playing #playArea{display:flex;flex-direction:column;justify-content:center;min-height:0}
+ body.playing .progress-wrap{margin-bottom:16px}
+ body.playing .timer-row{margin:-7px 0 16px}
+ body.playing .question{margin-bottom:16px;min-height:0}
+ body.playing .answer{min-height:58px;padding:10px 13px}
+ body.playing .bottom{margin-top:16px}
+}
+@media (max-height:700px) and (min-width:761px){body.playing .quiz{padding:12px 22px}body.playing .question{font-size:22px;margin-bottom:10px}body.playing .answer{min-height:48px}body.playing .progress-wrap{margin-bottom:10px}body.playing .timer-row{margin:-5px 0 10px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header><div class="brand"><div class="logo">✦</div>MasterQuiz</div><div class="tag">🧠 Aprende. Descobre. Joga.</div></header>
 <section class="hero"><div class="eyebrow">✦ Desafio de conhecimento</div><h1>Quanto sabes sobre <span>o mundo?</span></h1><p>História, arte, ciência, geografia e muito mais. Uma pergunta de cada vez — só tu contra o conhecimento.</p>
-<div class="stats"><div class="stat"><strong id="totalStat">165</strong><small>Perguntas disponíveis</small></div><div class="stat"><strong id="scoreStat">0</strong><small>Pontos</small></div><div class="stat"><strong id="streakStat">0</strong><small>Sequência</small></div></div></section>
-<section class="intro" id="intro"><div class="intro-icon">🎯</div><h2>Pronto para o desafio?</h2><p>As perguntas aparecem apenas quando começares. Cada ronda escolhe perguntas aleatórias, sem repetir nenhuma até esgotar a lista.</p><button class="primary" id="startBtn">Começar quiz</button><div class="pool-note" id="poolNote">165 perguntas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa</div></section>
+<div class="stats"><div class="stat"><strong id="totalStat">270</strong><small>Perguntas disponíveis</small></div><div class="stat"><strong id="scoreStat">0</strong><small>Pontos</small></div><div class="stat"><strong id="streakStat">0</strong><small>Sequência</small></div></div></section>
+<section class="intro" id="intro"><div class="intro-icon">🎯</div><h2>Pronto para o desafio?</h2><p>As perguntas aparecem apenas quando começares. Cada ronda escolhe perguntas aleatórias, sem repetir nenhuma até esgotar a lista.</p><button class="primary" id="startBtn">Começar quiz</button><div class="pool-note" id="poolNote">270 perguntas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa</div></section>
 <main class="game hidden" id="game">
 <section class="quiz">
 <div id="playArea">
@@ -41,6 +58,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 </div>
 <script>
 const bank = [
+
 
 ["História","Que civilização construiu Machu Picchu?",["Asteca","Inca","Maia","Olmeca"],1,"Machu Picchu foi construída pelos Incas, nos Andes do atual Peru."],
 ["História","Em que ano terminou a Segunda Guerra Mundial?",["1939","1942","1945","1950"],2,"A guerra terminou em 1945."],
@@ -206,7 +224,112 @@ const bank = [
 ["Cultura geral","Quantos graus tem um ângulo reto?",["45","60","90","180"],2,"Um ângulo reto mede 90 graus."],
 ["Cultura geral","Qual destes países tem como moeda o franco suíço?",["Áustria","Suíça","Dinamarca","Polónia"],1,"A moeda oficial da Suíça é o franco suíço."],
 ["Cultura geral","Que instrumento se utiliza para medir a temperatura?",["Barómetro","Termómetro","Anemómetro","Higrómetro"],1,"O termómetro mede a temperatura."],
-["Cultura geral","Qual é o nome do fenómeno em que a Lua parece tapar o Sol?",["Eclipse lunar","Eclipse solar","Solstício","Equinócio"],1,"Num eclipse solar, a Lua passa entre a Terra e o Sol."]
+["Cultura geral","Qual é o nome do fenómeno em que a Lua parece tapar o Sol?",["Eclipse lunar","Eclipse solar","Solstício","Equinócio"],1,"Num eclipse solar, a Lua passa entre a Terra e o Sol."],
+["História","Que faraó é associado à construção da Grande Pirâmide de Gizé?",["Quéops","Tutancâmon","Ramsés II","Akhenaton"],0,"A Grande Pirâmide de Gizé foi construída para o faraó Quéops."],
+["História","Em que ano ocorreu a Implantação da República em Portugal?",["1820","1890","1910","1926"],2,"A República foi implantada em Portugal a 5 de outubro de 1910."],
+["História","Que civilização construiu a cidade de Chichén Itzá?",["Inca","Maia","Romana","Persa"],1,"Chichén Itzá foi uma importante cidade maia na península do Iucatão."],
+["História","Quem foi o primeiro imperador romano?",["Júlio César","Augusto","Nero","Trajano"],1,"Octávio Augusto tornou-se o primeiro imperador romano."],
+["História","Que acontecimento de 1789 ficou associado ao início da Revolução Francesa?",["Tomada da Bastilha","Batalha de Waterloo","Congresso de Viena","Coroação de Napoleão"],0,"A tomada da Bastilha, a 14 de julho de 1789, tornou-se um símbolo da Revolução Francesa."],
+["História","Que navegador português chegou à Índia por via marítima em 1498?",["Pedro Álvares Cabral","Vasco da Gama","Bartolomeu Dias","Diogo Cão"],1,"Vasco da Gama chegou a Calecute em 1498."],
+["História","Qual era a capital do Império Inca?",["Cusco","Lima","Quito","La Paz"],0,"Cusco era a capital política e cultural do Império Inca."],
+["História","Que guerra opôs Atenas e Esparta no século V a.C.?",["Guerras Médicas","Guerra do Peloponeso","Guerras Púnicas","Guerra de Troia"],1,"A Guerra do Peloponeso opôs Atenas e Esparta e os respetivos aliados."],
+["História","Quem foi o líder sul-africano que se tornou símbolo da luta contra o apartheid?",["Desmond Tutu","Nelson Mandela","Kofi Annan","Patrice Lumumba"],1,"Nelson Mandela foi uma figura central na luta contra o apartheid."],
+["História","Que império tinha a cidade de Tenochtitlán como capital?",["Asteca","Inca","Bizantino","Mongol"],0,"Tenochtitlán era a capital do Império Asteca, no atual México."],
+["Arte","Que pintor espanhol criou 'As Meninas'?",["Diego Velázquez","El Greco","Francisco Goya","Joan Miró"],0,"As Meninas é uma pintura de Diego Velázquez."],
+["Arte","Qual destes materiais é tradicionalmente usado na técnica de aguarela?",["Tintas diluídas em água","Cera quente","Areia e cimento","Óleo espesso"],0,"A aguarela utiliza pigmentos diluídos em água."],
+["Arte","Que movimento artístico está associado a Salvador Dalí?",["Realismo","Surrealismo","Barroco","Neoclassicismo"],1,"Salvador Dalí é um dos nomes mais conhecidos do Surrealismo."],
+["Arte","Que escultor criou 'O Pensador'?",["Auguste Rodin","Donatello","António Canova","Henry Moore"],0,"O Pensador é uma das esculturas mais conhecidas de Auguste Rodin."],
+["Arte","Qual é a principal característica da arquitetura gótica?",["Arcos ogivais e grandes vitrais","Cúpulas em forma de cebola","Colunas sem capitéis","Telhados planos de betão"],0,"A arquitetura gótica é conhecida pelos arcos ogivais, abóbadas e vitrais."],
+["Arte","Quem pintou 'A Persistência da Memória', com relógios deformados?",["Salvador Dalí","René Magritte","Edvard Munch","Wassily Kandinsky"],0,"A Persistência da Memória é uma pintura surrealista de Salvador Dalí."],
+["Arte","Que artista português é conhecido pelos seus painéis de azulejos?",["Rafael Bordalo Pinheiro","Júlio Pomar","Almada Negreiros","Joana Vasconcelos"],0,"Rafael Bordalo Pinheiro destacou-se também pela cerâmica artística, além da caricatura."],
+["Arte","Como se chama a representação visual de uma pessoa, especialmente do rosto?",["Natureza-morta","Retrato","Paisagem","Abstração"],1,"Um retrato representa uma pessoa ou um grupo de pessoas."],
+["Arte","Que técnica artística consiste em imprimir uma imagem a partir de uma matriz?",["Gravura","Fresco","Modelagem","Pastel"],0,"Na gravura, a imagem é transferida de uma matriz para um suporte."],
+["Arte","Que arquiteto português projetou a Casa da Música, no Porto?",["Álvaro Siza Vieira","Eduardo Souto de Moura","Rem Koolhaas","Frank Gehry"],2,"A Casa da Música foi projetada pelo arquiteto neerlandês Rem Koolhaas."],
+["Geografia","Qual é o país mais extenso do mundo em área?",["Canadá","China","Rússia","Estados Unidos"],2,"A Rússia é o maior país do mundo em área territorial."],
+["Geografia","Qual é a capital da Noruega?",["Estocolmo","Oslo","Helsínquia","Reiquiavique"],1,"Oslo é a capital da Noruega."],
+["Geografia","Em que continente se localiza o Suriname?",["África","América do Sul","Ásia","Europa"],1,"O Suriname situa-se na costa norte da América do Sul."],
+["Geografia","Que estreito separa a Península Ibérica do Norte de África?",["Bósforo","Gibraltar","Dardanelos","Magalhães"],1,"O Estreito de Gibraltar separa o sul de Espanha do norte de Marrocos."],
+["Geografia","Qual é o maior país de África em área?",["Sudão","Argélia","República Democrática do Congo","Líbia"],1,"A Argélia é o maior país africano em área."],
+["Geografia","Que país europeu tem como capital Bratislava?",["Eslovénia","Eslováquia","Croácia","Sérvia"],1,"Bratislava é a capital da Eslováquia."],
+["Geografia","Qual é o rio que atravessa Paris?",["Sena","Reno","Ródano","Loire"],0,"O rio Sena atravessa Paris."],
+["Geografia","Em que país fica a região da Transilvânia?",["Hungria","Roménia","Bulgária","Polónia"],1,"A Transilvânia é uma região histórica da Roménia."],
+["Geografia","Qual é a capital da Coreia do Sul?",["Busan","Seul","Pyongyang","Incheon"],1,"Seul é a capital da Coreia do Sul."],
+["Geografia","Que ilha é partilhada por Haiti e República Dominicana?",["Jamaica","Cuba","Hispaniola","Porto Rico"],2,"Haiti e República Dominicana ocupam a ilha de Hispaniola."],
+["Ciência","Qual é o símbolo químico do sódio?",["So","S","Na","Sd"],2,"O símbolo Na deriva do nome latino natrium."],
+["Ciência","Que força mantém os planetas em órbita em torno do Sol?",["Atrito","Gravidade","Magnetismo terrestre","Força nuclear"],1,"A gravidade do Sol mantém os planetas ligados às suas órbitas."],
+["Ciência","Qual é o órgão responsável por bombear o sangue?",["Pulmão","Coração","Estômago","Pâncreas"],1,"O coração bombeia o sangue através do sistema circulatório."],
+["Ciência","Que tipo de animal é uma rã?",["Réptil","Anfíbio","Mamífero","Peixe"],1,"As rãs são anfíbios, com um ciclo de vida associado à água e à terra."],
+["Ciência","Qual é o valor aproximado da velocidade da luz no vazio?",["300 mil km/s","30 mil km/s","3 mil km/s","300 milhões km/s"],0,"A velocidade da luz no vazio é aproximadamente 300 000 quilómetros por segundo."],
+["Ciência","Que vitamina é produzida na pele com a ajuda da luz solar?",["Vitamina A","Vitamina B12","Vitamina C","Vitamina D"],3,"A exposição à radiação UVB permite à pele produzir vitamina D."],
+["Ciência","Qual é o nome do centro de um átomo?",["Eletrão","Núcleo","Molécula","Ião"],1,"O núcleo atómico contém protões e, geralmente, neutrões."],
+["Ciência","Que escala é usada para medir a acidez ou basicidade de uma solução?",["Escala de Mohs","Escala de pH","Escala de Richter","Escala Celsius"],1,"O pH indica a acidez ou basicidade de uma solução."],
+["Ciência","Que cientista propôs a teoria da relatividade?",["Isaac Newton","Albert Einstein","Marie Curie","Charles Darwin"],1,"Albert Einstein desenvolveu as teorias da relatividade especial e geral."],
+["Ciência","Qual é o estado físico da água a temperaturas muito baixas, quando congela?",["Gasoso","Líquido","Sólido","Plasma"],2,"Quando congela, a água passa ao estado sólido, formando gelo."],
+["Literatura","Quem escreveu 'Os Maias'?",["Eça de Queirós","Camilo Castelo Branco","Fernando Pessoa","Almeida Garrett"],0,"Os Maias é um romance de Eça de Queirós."],
+["Literatura","Quem é o autor de 'A Ilha do Tesouro'?",["Robert Louis Stevenson","Daniel Defoe","Jules Verne","Rudyard Kipling"],0,"A Ilha do Tesouro foi escrita por Robert Louis Stevenson."],
+["Literatura","Qual é o nome do autor de 'A Metamorfose'?",["Franz Kafka","Hermann Hesse","Thomas Mann","Stefan Zweig"],0,"A Metamorfose é uma novela de Franz Kafka."],
+["Literatura","Que escritor português criou a personagem do médico João Semana?",["Júlio Dinis","Eça de Queirós","Camilo Castelo Branco","Aquilino Ribeiro"],0,"João Semana é uma personagem de As Pupilas do Senhor Reitor, de Júlio Dinis."],
+["Literatura","Como se chama a pessoa que conta os acontecimentos numa narrativa?",["Narrador","Editor","Ilustrador","Leitor"],0,"O narrador é a voz que relata os acontecimentos de uma narrativa."],
+["Literatura","Quem escreveu 'A Divina Comédia'?",["Dante Alighieri","Petrarca","Boccaccio","Maquiavel"],0,"A Divina Comédia é uma obra de Dante Alighieri."],
+["Literatura","Qual destes livros foi escrito por José Saramago?",["Ensaio sobre a Cegueira","A Cidade e as Serras","Amor de Perdição","O Crime do Padre Amaro"],0,"Ensaio sobre a Cegueira é um romance de José Saramago."],
+["Literatura","Que género literário costuma apresentar versos e estrofes?",["Lírico","Dramático","Narrativo","Jornalístico"],0,"O género lírico recorre frequentemente à poesia organizada em versos e estrofes."],
+["Literatura","Quem escreveu 'Alice no País das Maravilhas'?",["Lewis Carroll","J. M. Barrie","Roald Dahl","C. S. Lewis"],0,"Alice no País das Maravilhas foi escrito por Lewis Carroll."],
+["Literatura","Que escritor criou o detetive Hercule Poirot?",["Arthur Conan Doyle","Agatha Christie","Ian Fleming","Georges Simenon"],1,"Hercule Poirot é uma personagem criada por Agatha Christie."],
+["Cinema","Que filme de animação acompanha a família Madrigal?",["Coco","Encanto","Vaiana","Up"],1,"Encanto acompanha a família Madrigal e a sua casa mágica na Colômbia."],
+["Cinema","Qual é o nome do planeta natal do Super-Homem?",["Tatooine","Krypton","Vulcano","Pandora"],1,"Krypton é o planeta natal do Super-Homem."],
+["Cinema","Quem interpreta o personagem principal em 'Forrest Gump'?",["Tom Hanks","Matt Damon","Robin Williams","Brad Pitt"],0,"Tom Hanks interpreta Forrest Gump."],
+["Cinema","Que filme apresenta a personagem Dorothy e a estrada de tijolos amarelos?",["O Feiticeiro de Oz","Mary Poppins","Matilda","Hook"],0,"Dorothy percorre a estrada de tijolos amarelos em O Feiticeiro de Oz."],
+["Cinema","Qual é o nome do reino gelado de Elsa no filme Frozen?",["Arendelle","Nárnia","Atlântida","Zamunda"],0,"Elsa e Anna são princesas de Arendelle."],
+["Cinema","Que realizador é conhecido por filmes como 'Pulp Fiction' e 'Kill Bill'?",["Quentin Tarantino","Wes Anderson","Christopher Nolan","David Fincher"],0,"Pulp Fiction e Kill Bill foram realizados por Quentin Tarantino."],
+["Cinema","Em que filme aparece o brinquedo Buzz Lightyear?",["Toy Story","Monstros e Companhia","Cars","Ratatui"],0,"Buzz Lightyear é uma das personagens centrais de Toy Story."],
+["Cinema","Qual é o nome do colégio de super-heróis da série de filmes 'X-Men'?",["Escola de Xavier","Hogwarts","Starfleet Academy","Nevermore"],0,"A Escola para Jovens Sobredotados de Charles Xavier acolhe os X-Men."],
+["Cinema","Que atriz protagoniza 'Barbie' (2023) no papel de Barbie?",["Margot Robbie","Emma Mackey","Anne Hathaway","Florence Pugh"],0,"Margot Robbie interpreta Barbie no filme de 2023."],
+["Cinema","Que personagem de animação vive numa casa em forma de abacaxi no fundo do mar?",["Patrick","SpongeBob","Squidward","Mr. Krabs"],1,"SpongeBob SquarePants vive numa casa em forma de abacaxi."],
+["Música","Que compositor é conhecido pela ópera 'A Flauta Mágica'?",["Mozart","Verdi","Wagner","Puccini"],0,"A Flauta Mágica é uma ópera de Wolfgang Amadeus Mozart."],
+["Música","Qual destes instrumentos pertence à família da percussão?",["Clarinete","Tímpanos","Violoncelo","Oboé"],1,"Os tímpanos são instrumentos de percussão."],
+["Música","Que cantora lançou o álbum '25'?",["Adele","Rihanna","Beyoncé","Taylor Swift"],0,"25 é um álbum de estúdio da cantora britânica Adele."],
+["Música","Qual é o nome do festival português de música realizado na herdade da Casa Branca?",["Rock in Rio Lisboa","Sudoeste","NOS Alive","Primavera Sound"],1,"O festival MEO Sudoeste realiza-se na Herdade da Casa Branca, na Zambujeira do Mar."],
+["Música","Que instrumento é tocado com um arco e tem quatro cordas, sendo maior do que o violino?",["Viola de arco","Flauta","Harpa","Trompete"],0,"A viola de arco é semelhante ao violino, mas maior e com som mais grave."],
+["Música","Quem é conhecido como o 'Rei do Pop'?",["Elvis Presley","Michael Jackson","Prince","Freddie Mercury"],1,"Michael Jackson é frequentemente conhecido como o Rei do Pop."],
+["Música","Que estilo musical nasceu no Brasil e combina influências do samba e do jazz?",["Bossa nova","Flamenco","Reggae","Fado"],0,"A bossa nova surgiu no Brasil no final da década de 1950."],
+["Música","Qual é o nome da pauta usada para escrever música?",["Pentagrama","Diagrama","Polígono","Parágrafo"],0,"O pentagrama musical é formado por cinco linhas e quatro espaços."],
+["Música","Que cantor português é conhecido pela canção 'O Pastor' com a banda Madredeus?",["Pedro Abrunhosa","Rodrigo Leão","Rui Reininho","António Variações"],1,"Rodrigo Leão foi um dos fundadores dos Madredeus e compositor da banda."],
+["Música","Qual destes é um instrumento de sopro de madeira?",["Trombone","Oboé","Trompete","Tuba"],1,"O oboé pertence à família dos sopros de madeira."],
+["Tecnologia","O que significa a sigla URL?",["Uniform Resource Locator","Universal Reading Link","User Reference List","Unified Router Language"],0,"URL significa Uniform Resource Locator e identifica um recurso na Internet."],
+["Tecnologia","Qual destas opções é uma linguagem de programação?",["JavaScript","JPEG","HTTP","USB"],0,"JavaScript é uma linguagem de programação usada na web e noutros ambientes."],
+["Tecnologia","Para que serve principalmente o GPS?",["Medir a humidade","Determinar localização e navegação","Editar fotografias","Aumentar o volume"],1,"O GPS usa sinais de satélites para calcular posições."],
+["Tecnologia","Que componente de um computador executa instruções e cálculos?",["CPU","Monitor","Rato","Coluna"],0,"A CPU executa instruções e operações do computador."],
+["Tecnologia","O que é o phishing?",["Uma técnica de pesca desportiva","Uma tentativa fraudulenta de obter dados pessoais","Um tipo de impressora","Um sistema de compressão"],1,"Phishing é uma fraude que tenta levar pessoas a revelar informação sensível."],
+["Tecnologia","Qual destas unidades mede a frequência de um processador?",["Hertz","Litro","Pixel","Volt-hora"],0,"A frequência do processador é medida em hertz, muitas vezes gigahertz."],
+["Tecnologia","Que organização mantém o padrão de nomes de domínio da Internet através de funções de coordenação?",["ICANN","NASA","UNESCO","FIFA"],0,"A ICANN coordena identificadores únicos da Internet, incluindo o sistema de nomes de domínio."],
+["Tecnologia","O que significa a sigla USB?",["Universal Serial Bus","United System Board","User Storage Base","Universal Screen Bridge"],0,"USB significa Universal Serial Bus."],
+["Tecnologia","Que formato é normalmente usado para fotografias comprimidas?",["JPEG","CSV","MP3","EXE"],0,"JPEG é um formato de imagem com compressão muito usado em fotografias."],
+["Tecnologia","Qual destas opções descreve melhor a computação em nuvem?",["Guardar e utilizar recursos informáticos através da Internet","Usar apenas computadores sem ligação","Imprimir documentos em rede local","Aumentar fisicamente o disco rígido"],0,"A computação em nuvem disponibiliza armazenamento e processamento através de serviços online."],
+["Desporto","Em que modalidade se compete na Volta a França?",["Ciclismo","Atletismo","Automobilismo","Remo"],0,"A Volta a França é uma das mais importantes provas de ciclismo de estrada."],
+["Desporto","Quantos jogadores de cada equipa estão em campo no andebol?",["5","6","7","8"],2,"Uma equipa de andebol tem sete jogadores em campo, incluindo o guarda-redes."],
+["Desporto","Qual é a superfície tradicional do torneio de Roland-Garros?",["Relva","Terra batida","Piso sintético azul","Madeira"],1,"Roland-Garros é disputado em terra batida."],
+["Desporto","Que país é famoso pela arte marcial chamada taekwondo?",["Japão","Coreia","Tailândia","China"],1,"O taekwondo é uma arte marcial originária da Coreia."],
+["Desporto","Em que desporto se utiliza um 'puck'?",["Hóquei no gelo","Basquetebol","Críquete","Râguebi"],0,"O hóquei no gelo é jogado com um disco chamado puck."],
+["Desporto","Qual é a distância de uma piscina olímpica?",["25 metros","50 metros","75 metros","100 metros"],1,"Uma piscina olímpica tem 50 metros de comprimento."],
+["Desporto","Que país venceu o Campeonato do Mundo de Futebol masculino de 2010?",["Brasil","Alemanha","Espanha","Países Baixos"],2,"A Espanha venceu o Mundial de 2010, realizado na África do Sul."],
+["Desporto","Qual é o nome do torneio de golfe disputado tradicionalmente em Augusta?",["The Open","Masters Tournament","Ryder Cup","US Open de ténis"],1,"O Masters Tournament realiza-se no Augusta National Golf Club."],
+["Desporto","Que modalidade combina esqui de fundo e tiro?",["Biathlon","Triatlo","Pentatlo moderno","Curling"],0,"O biatlo combina esqui de fundo e tiro ao alvo."],
+["Desporto","Quantos jogadores tem uma equipa de voleibol em campo?",["5","6","7","8"],1,"Cada equipa de voleibol tem seis jogadores em campo."],
+["Cultura geral","Qual é o símbolo químico da prata?",["Pt","Ag","Au","Pb"],1,"Ag deriva do nome latino argentum."],
+["Cultura geral","Que animal é conhecido por mudar de cor para comunicar e camuflar-se?",["Camaleão","Lontra","Canguru","Panda"],0,"Os camaleões podem alterar a cor da pele para comunicação e outras funções."],
+["Cultura geral","Quantos dentes tem normalmente um adulto, incluindo os sisos?",["28","30","32","36"],2,"A dentição adulta completa tem normalmente 32 dentes, incluindo os terceiros molares."],
+["Cultura geral","Qual é a capital da Nova Zelândia?",["Auckland","Wellington","Christchurch","Hamilton"],1,"Wellington é a capital da Nova Zelândia."],
+["Cultura geral","Como se chama o medo de espaços fechados?",["Acrofobia","Claustrofobia","Aracnofobia","Agorafobia"],1,"Claustrofobia é o medo de espaços fechados ou confinados."],
+["Cultura geral","Qual é o nome do aparelho que regista movimentos sísmicos?",["Sismógrafo","Barómetro","Anemómetro","Altímetro"],0,"Um sismógrafo regista movimentos do solo associados a sismos."],
+["Cultura geral","Que ave é frequentemente associada à paz?",["Corvo","Pomba","Águia","Pavão"],1,"A pomba é um símbolo cultural comum da paz."],
+["Cultura geral","Qual é o principal ingrediente do guacamole?",["Tomate","Abacate","Pepino","Pimento"],1,"O abacate é o ingrediente principal do guacamole."],
+["Cultura geral","Em que unidade se mede a intensidade da corrente elétrica?",["Volt","Ampere","Ohm","Watt"],1,"A corrente elétrica mede-se em amperes."],
+["Cultura geral","Que instrumento indica a direção do Norte magnético?",["Bússola","Relógio de sol","Barómetro","Sextante"],0,"A bússola orienta-se pelo campo magnético terrestre."],
+["Cultura geral","Qual destes países tem uma bandeira com uma folha de ácer?",["Canadá","Áustria","Suécia","México"],0,"A bandeira do Canadá apresenta uma folha de ácer vermelha."],
+["Cultura geral","Como se chama a ciência que estuda os fósseis?",["Ecologia","Paleontologia","Meteorologia","Astronomia"],1,"A paleontologia estuda os seres vivos do passado através dos fósseis."],
+["Cultura geral","Qual é o nome do ponto mais profundo conhecido dos oceanos?",["Fossa das Marianas","Fossa de Porto Rico","Fossa do Japão","Dorsal Mesoatlântica"],0,"A região mais profunda conhecida fica na Fossa das Marianas, no Pacífico."],
+["Cultura geral","Que metal é líquido à temperatura ambiente habitual?",["Ferro","Mercúrio","Alumínio","Cobre"],1,"O mercúrio é um metal que permanece líquido à temperatura ambiente."],
+["Cultura geral","Qual é o nome da galáxia onde se encontra o Sistema Solar?",["Andrómeda","Via Láctea","Triângulo","Sombrero"],1,"O Sistema Solar faz parte da galáxia Via Láctea."]
 ];
 const icons={"Todas":"✦","História":"🏛️","Arte":"🎨","Geografia":"🌍","Ciência":"🔬","Literatura":"📚","Cinema":"🎬","Música":"🎵","Tecnologia":"💻","Desporto":"⚽","Cultura geral":"💡"};
 const $=id=>document.getElementById(id);
@@ -216,11 +339,11 @@ function updateTimer(){$("timerNumber").textContent=timeLeft+" s";$("timerFill")
 function startTimer(){stopTimer();timeLeft=30;updateTimer();timerInterval=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0)timeUp()},1000)}
 function timeUp(){if(answered)return;stopTimer();answered=true;const q=questions[index];document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q[3])b.classList.add("correct")});streak=0;$("streakStat").textContent=streak;$("feedback").className="feedback show bad";$("feedback").textContent="⏰ O tempo terminou! A resposta certa era: "+q[2][q[3]]+". "+q[4];$("hint").textContent="A passar automaticamente à próxima pergunta…";$("nextBtn").disabled=true;$("progress").style.width=((index+1)/questions.length*100)+"%";advanceTimeout=setTimeout(()=>{if(index<questions.length-1){index++;renderQuestion()}else finish()},1800)}
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function startGame(){questions=shuffle(bank);index=0;score=0;streak=0;correctCount=0;$("scoreStat").textContent=score;$("streakStat").textContent=streak;$("totalStat").textContent=bank.length;$("intro").classList.add("hidden");$("game").classList.remove("hidden");$("playArea").classList.remove("hidden");$("result").classList.remove("show");renderQuestion()}
+function startGame(){document.body.classList.add('playing');questions=shuffle(bank);index=0;score=0;streak=0;correctCount=0;$("scoreStat").textContent=score;$("streakStat").textContent=streak;$("totalStat").textContent=bank.length;$("intro").classList.add("hidden");$("game").classList.remove("hidden");$("playArea").classList.remove("hidden");$("result").classList.remove("show");renderQuestion()}
 function renderQuestion(){stopTimer();answered=false;const q=questions[index];$("categoryLabel").textContent=icons[q[0]]+" "+q[0];$("counter").textContent="Pergunta "+(index+1)+" / "+questions.length;$("progress").style.width=(index/questions.length*100)+"%";$("questionMeta").textContent="Escolhe a resposta correta";$("question").textContent=q[1];$("feedback").className="feedback";$("feedback").textContent="";$("hint").textContent="Cada resposta certa vale 10 pontos."; $("nextBtn").disabled=true;$("nextBtn").textContent=index===questions.length-1?"Ver resultado":"Próxima pergunta →";$("answers").innerHTML=q[2].map((a,i)=>'<button class="answer" data-index="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+a+'</span></button>').join("");document.querySelectorAll(".answer").forEach(b=>b.addEventListener("click",()=>choose(Number(b.dataset.index))));startTimer()}
 function choose(choice){if(answered)return;stopTimer();answered=true;const q=questions[index],correct=choice===q[3];document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q[3])b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});if(correct){score+=10;streak++;correctCount++;$("feedback").className="feedback show good";$("feedback").textContent="✓ Muito bem! "+q[4]}else{streak=0;$("feedback").className="feedback show bad";$("feedback").textContent="✕ Não foi desta vez. Resposta certa: "+q[2][q[3]]+". "+q[4]}$("scoreStat").textContent=score;$("streakStat").textContent=streak;$("hint").textContent=correct?"Resposta certa · +10 pontos":"Continua — a próxima é tua";$("nextBtn").disabled=false;$("progress").style.width=((index+1)/questions.length*100)+"%"}
 function next(){if(!answered)return;stopTimer();if(index<questions.length-1){index++;renderQuestion()}else finish()}
-function finish(){stopTimer();$("playArea").classList.add("hidden");$("result").classList.add("show");$("finalScore").textContent=score+" pontos";const pct=Math.round(correctCount/questions.length*100);$("finalText").textContent="Acertaste "+correctCount+" de "+questions.length+" perguntas ("+pct+"%). "+(pct>=85?"Excelente cultura geral!":pct>=60?"Muito bom resultado.":pct>=40?"Boa tentativa — há sempre mais para aprender.":"Cada pergunta foi uma oportunidade para aprender. Tenta outra ronda!") }
+function finish(){stopTimer();document.body.classList.remove("playing");$("playArea").classList.add("hidden");$("result").classList.add("show");$("finalScore").textContent=score+" pontos";const pct=Math.round(correctCount/questions.length*100);$("finalText").textContent="Acertaste "+correctCount+" de "+questions.length+" perguntas ("+pct+"%). "+(pct>=85?"Excelente cultura geral!":pct>=60?"Muito bom resultado.":pct>=40?"Boa tentativa — há sempre mais para aprender.":"Cada pergunta foi uma oportunidade para aprender. Tenta outra ronda!") }
 $("nextBtn").addEventListener("click",next);$("againBtn").addEventListener("click",startGame);$("startBtn").addEventListener("click",startGame);
 </script>
 </body>
