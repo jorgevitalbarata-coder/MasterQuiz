@@ -50,8 +50,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 <div class="shell">
 <header><button class="brand brand-home" id="homeBtn" type="button" aria-label="Voltar ao menu"><span class="logo">✦</span><span>MasterQuiz</span></button><div class="tag">🧠 Aprende. Descobre. Joga.</div></header>
 <section class="hero"><div class="eyebrow">✦ Desafio de conhecimento</div><h1>Quanto sabes sobre <span>o mundo?</span></h1><p>História, arte, ciência, geografia e muito mais. Uma pergunta de cada vez — só tu contra o conhecimento.</p>
-<div class="stats"><div class="stat"><strong id="totalStat">314</strong><small>Perguntas disponíveis</small></div><div class="stat"><strong id="scoreStat">0</strong><small>Pontos</small></div><div class="stat"><strong id="streakStat">0</strong><small>Sequência</small></div></div></section>
-<section class="intro" id="intro"><div class="intro-icon">🎯</div><h2>Pronto para o desafio?</h2><p>Escolhe o formato da ronda. As perguntas são aleatórias e nunca se repetem dentro da mesma ronda.</p><div class="mode-picker"><label class="mode-option"><input type="radio" name="roundMode" value="all" checked><span><strong>Até esgotar</strong><small>Joga até responderes a todas as perguntas disponíveis.</small></span></label><label class="mode-option"><input type="radio" name="roundMode" value="custom"><span><strong>Número de perguntas</strong><small>Escolhe quantas perguntas queres nesta ronda.</small></span></label></div><div class="count-picker hidden" id="countPicker"><label for="questionCount">Número de perguntas</label><input id="questionCount" type="number" min="1" max="314" value="20"></div><button class="primary" id="startBtn">Começar quiz</button><div class="pool-note" id="poolNote">314 perguntas únicas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa</div></section>
+<div class="stats"><div class="stat"><strong id="totalStat">359</strong><small>Perguntas disponíveis</small></div><div class="stat"><strong id="scoreStat">0</strong><small>Pontos</small></div><div class="stat"><strong id="streakStat">0</strong><small>Sequência</small></div></div></section>
+<section class="intro" id="intro"><div class="intro-icon">🎯</div><h2>Pronto para o desafio?</h2><p>Escolhe o formato da ronda. As perguntas são aleatórias e nunca se repetem dentro da mesma ronda.</p><div class="mode-picker"><label class="mode-option"><input type="radio" name="roundMode" value="all" checked><span><strong>Até esgotar</strong><small>Joga até responderes a todas as perguntas disponíveis.</small></span></label><label class="mode-option"><input type="radio" name="roundMode" value="custom"><span><strong>Número de perguntas</strong><small>Escolhe quantas perguntas queres nesta ronda.</small></span></label></div><div class="count-picker hidden" id="countPicker"><label for="questionCount">Número de perguntas</label><input id="questionCount" type="number" min="1" max="359" value="20"></div><button class="primary" id="startBtn">Começar quiz</button><div class="pool-note" id="poolNote">359 perguntas únicas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa</div></section>
 <main class="game hidden" id="game">
 <section class="quiz">
 <div id="playArea">
@@ -67,6 +67,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 </main>
 </div>
 <script>
+const bank = [
 const bank = [
 
 ["História","Que civilização construiu Machu Picchu?",["Asteca","Inca","Maia","Olmeca"],1,"Machu Picchu foi construída pelos Incas, nos Andes do atual Peru."],
@@ -120,7 +121,6 @@ const bank = [
 ["Cinema","Que personagem é conhecido por dizer 'May the Force be with you'?",["Indiana Jones","Luke Skywalker","Jack Sparrow","Shrek"],1,"A frase é um dos lemas mais conhecidos do universo Star Wars."],
 ["Cinema","Qual foi o primeiro filme de animação longa-metragem da Disney?",["Pinóquio","Fantasia","Branca de Neve e os Sete Anões","Dumbo"],2,"Branca de Neve e os Sete Anões estreou em 1937."],
 ["Cinema","Em que saga aparece a personagem Frodo Baggins?",["Harry Potter","O Senhor dos Anéis","Star Wars","Matrix"],1,"Frodo é uma das personagens centrais de O Senhor dos Anéis."],
-["Música","Qual destes instrumentos tem teclas?",["Violino","Flauta","Piano","Trompete"],2,"O piano é um instrumento de teclado."],
 ["Música","De que país eram os Beatles?",["Estados Unidos","Reino Unido","Austrália","Irlanda"],1,"Os Beatles formaram-se em Liverpool, Inglaterra."],
 ["Música","Quantas notas tem a escala musical diatónica tradicional?",["5","6","7","8"],2,"A escala diatónica tradicional tem sete notas diferentes."],
 ["Tecnologia","O que significa a sigla WWW?",["World Wide Web","Wide World Window","Web World Wire","World Web Watch"],0,"WWW significa World Wide Web."],
@@ -221,14 +221,12 @@ const bank = [
 ["História","Em que ano ocorreu a Implantação da República em Portugal?",["1820","1890","1910","1926"],2,"A República foi implantada em Portugal a 5 de outubro de 1910."],
 ["História","Que civilização construiu a cidade de Chichén Itzá?",["Inca","Maia","Romana","Persa"],1,"Chichén Itzá foi uma importante cidade maia na península do Iucatão."],
 ["História","Quem foi o primeiro imperador romano?",["Júlio César","Augusto","Nero","Trajano"],1,"Octávio Augusto tornou-se o primeiro imperador romano."],
-["História","Que acontecimento de 1789 ficou associado ao início da Revolução Francesa?",["Tomada da Bastilha","Batalha de Waterloo","Congresso de Viena","Coroação de Napoleão"],0,"A tomada da Bastilha, a 14 de julho de 1789, tornou-se um símbolo da Revolução Francesa."],
 ["História","Que navegador português chegou à Índia por via marítima em 1498?",["Pedro Álvares Cabral","Vasco da Gama","Bartolomeu Dias","Diogo Cão"],1,"Vasco da Gama chegou a Calecute em 1498."],
 ["História","Qual era a capital do Império Inca?",["Cusco","Lima","Quito","La Paz"],0,"Cusco era a capital política e cultural do Império Inca."],
 ["História","Que guerra opôs Atenas e Esparta no século V a.C.?",["Guerras Médicas","Guerra do Peloponeso","Guerras Púnicas","Guerra de Troia"],1,"A Guerra do Peloponeso opôs Atenas e Esparta e os respetivos aliados."],
 ["História","Quem foi o líder sul-africano que se tornou símbolo da luta contra o apartheid?",["Desmond Tutu","Nelson Mandela","Kofi Annan","Patrice Lumumba"],1,"Nelson Mandela foi uma figura central na luta contra o apartheid."],
 ["História","Que império tinha a cidade de Tenochtitlán como capital?",["Asteca","Inca","Bizantino","Mongol"],0,"Tenochtitlán era a capital do Império Asteca, no atual México."],
 ["Arte","Que pintor espanhol criou 'As Meninas'?",["Diego Velázquez","El Greco","Francisco Goya","Joan Miró"],0,"As Meninas é uma pintura de Diego Velázquez."],
-["Arte","Qual destes materiais é tradicionalmente usado na técnica de aguarela?",["Tintas diluídas em água","Cera quente","Areia e cimento","Óleo espesso"],0,"A aguarela utiliza pigmentos diluídos em água."],
 ["Arte","Que escultor criou 'O Pensador'?",["Auguste Rodin","Donatello","António Canova","Henry Moore"],0,"O Pensador é uma das esculturas mais conhecidas de Auguste Rodin."],
 ["Arte","Qual é a principal característica da arquitetura gótica?",["Arcos ogivais e grandes vitrais","Cúpulas em forma de cebola","Colunas sem capitéis","Telhados planos de betão"],0,"A arquitetura gótica é conhecida pelos arcos ogivais, abóbadas e vitrais."],
 ["Arte","Quem pintou 'A Persistência da Memória', com relógios deformados?",["Salvador Dalí","René Magritte","Edvard Munch","Wassily Kandinsky"],0,"A Persistência da Memória é uma pintura surrealista de Salvador Dalí."],
@@ -236,7 +234,6 @@ const bank = [
 ["Arte","Como se chama a representação visual de uma pessoa, especialmente do rosto?",["Natureza-morta","Retrato","Paisagem","Abstração"],1,"Um retrato representa uma pessoa ou um grupo de pessoas."],
 ["Arte","Que técnica artística consiste em imprimir uma imagem a partir de uma matriz?",["Gravura","Fresco","Modelagem","Pastel"],0,"Na gravura, a imagem é transferida de uma matriz para um suporte."],
 ["Arte","Que arquiteto português projetou a Casa da Música, no Porto?",["Álvaro Siza Vieira","Eduardo Souto de Moura","Rem Koolhaas","Frank Gehry"],2,"A Casa da Música foi projetada pelo arquiteto neerlandês Rem Koolhaas."],
-["Geografia","Qual é o país mais extenso do mundo em área?",["Canadá","China","Rússia","Estados Unidos"],2,"A Rússia é o maior país do mundo em área territorial."],
 ["Geografia","Qual é a capital da Noruega?",["Estocolmo","Oslo","Helsínquia","Reiquiavique"],1,"Oslo é a capital da Noruega."],
 ["Geografia","Em que continente se localiza o Suriname?",["África","América do Sul","Ásia","Europa"],1,"O Suriname situa-se na costa norte da América do Sul."],
 ["Geografia","Que estreito separa a Península Ibérica do Norte de África?",["Bósforo","Gibraltar","Dardanelos","Magalhães"],1,"O Estreito de Gibraltar separa o sul de Espanha do norte de Marrocos."],
@@ -325,7 +322,6 @@ const bank = [
 ["Ciência","Qual é o nome do processo pelo qual as células se dividem para formar duas células semelhantes?",["Osmose","Fermentação","Mitose","Meiose"],2,"Na mitose, uma célula origina duas células geneticamente muito semelhantes."],
 ["Arte","Em que cidade se encontra o Museu do Prado?",["Madrid","Barcelona","Sevilha","Lisboa"],0,"O Museu do Prado é um dos principais museus de Madrid."],
 ["Arte","Em que país nasceu o escultor António Canova?",["França","Espanha","Grécia","Itália"],3,"Canova nasceu na República de Veneza, na atual Itália."],
-["Arte","Qual é a técnica de impressão feita a partir de uma matriz gravada?",["Gravura","Fresco","Mosaico","Colagem"],0,"Na gravura, a imagem é transferida a partir de uma matriz preparada."],
 ["Literatura","Quem escreveu A Metamorfose?",["Thomas Mann","Hermann Hesse","Albert Camus","Franz Kafka"],3,"A novela A Metamorfose foi publicada por Franz Kafka em 1915."],
 ["Literatura","Qual é o nome da terra fictícia de O Senhor dos Anéis?",["Terra Média","Nárnia","Westeros","Hogwarts"],0,"A maior parte da obra decorre na Terra Média, criada por Tolkien."],
 ["Literatura","Quem escreveu Memorial do Convento?",["Sophia de Mello Breyner","José Saramago","António Lobo Antunes","Camilo Castelo Branco"],1,"Memorial do Convento é um romance de José Saramago."],
@@ -335,7 +331,6 @@ const bank = [
 ["Cinema","Quem realizou o filme Jurassic Park de 1993?",["Tim Burton","Steven Spielberg","James Cameron","George Lucas"],1,"Jurassic Park foi realizado por Steven Spielberg."],
 ["Cinema","Em que saga aparece a personagem Darth Vader?",["Star Wars","Star Trek","Matrix","O Senhor dos Anéis"],0,"Darth Vader é uma personagem central de Star Wars."],
 ["Cinema","Qual é o nome do estúdio japonês responsável por A Viagem de Chihiro?",["Sunrise","Studio Ghibli","Toei Animation","Madhouse"],1,"A Viagem de Chihiro foi produzida pelo Studio Ghibli."],
-["Música","De que cidade eram originários os Beatles?",["Londres","Manchester","Birmingham","Liverpool"],3,"Os Beatles formaram-se em Liverpool."],
 ["Música","Qual é a voz masculina mais aguda na classificação vocal tradicional?",["Tenor","Baixo","Barítono","Contrabaixo"],0,"O tenor é geralmente a categoria masculina mais aguda entre as classificações comuns."],
 ["Música","Quem compôs a ópera A Flauta Mágica?",["Wagner","Mozart","Verdi","Puccini"],1,"A Flauta Mágica é uma ópera de Wolfgang Amadeus Mozart."],
 ["Música","Que família de instrumentos inclui o violoncelo?",["Madeiras","Percussão","Cordas","Metais"],2,"O violoncelo é um instrumento de cordas tocado com arco."],
@@ -344,7 +339,6 @@ const bank = [
 ["Desporto","Em que modalidade se disputa a Taça Davis?",["Golfe","Râguebi","Críquete","Ténis"],3,"A Taça Davis é uma competição internacional masculina de ténis."],
 ["Desporto","Em que país nasceu o judo?",["Japão","China","Coreia do Sul","Tailândia"],0,"O judo foi desenvolvido no Japão por Jigoro Kano."],
 ["Desporto","Que peça do xadrez se move em forma de L?",["Dama","Cavalo","Bispo","Torre"],1,"O cavalo move-se duas casas numa direção e uma perpendicularmente."],
-["Cultura geral","Qual é a moeda oficial da Suíça?",["Coroa suíça","Florim","Franco suíço","Euro"],2,"A moeda da Suíça é o franco suíço."],
 ["Cultura geral","Quantos lados tem um dodecágono?",["10","8","14","12"],3,"Um dodecágono é um polígono com doze lados."],
 ["Cultura geral","Que animal é o maior mamífero terrestre atualmente?",["Hipopótamo","Elefante-africano","Girafa","Rinoceronte-branco"],1,"O elefante-africano é o maior mamífero terrestre vivo."],
 ["Cultura geral","Qual é o nome do medo de espaços fechados?",["Aracnofobia","Agorafobia","Claustrofobia","Acrofobia"],2,"Claustrofobia é o medo de espaços fechados ou confinados."],
@@ -358,14 +352,12 @@ const bank = [
 ["Arte","Que arquiteto brasileiro projetou muitos edifícios de Brasília?",["Oscar Niemeyer","Antoni Gaudí","Renzo Piano","Zaha Hadid"],0,"Oscar Niemeyer desenhou vários edifícios emblemáticos de Brasília."],
 ["Arte","Qual destas técnicas utiliza pequenos pontos de cor para formar uma imagem?",["Pontilhismo","Futurismo","Colagem","Afresco"],0,"O pontilhismo constrói imagens com pequenos pontos de cor."],
 ["Geografia","Em que cordilheira se situa o monte Aconcágua?",["Himalaias","Alpes","Andes","Montanhas Rochosas"],2,"O Aconcágua fica nos Andes, na Argentina."],
-["Geografia","Que estreito separa a Europa de África junto a Espanha e Marrocos?",["Bósforo","Gibraltar","Dardanelos","Ormuz"],1,"O estreito de Gibraltar separa a Península Ibérica do norte de África."],
 ["Geografia","Em que país se encontra a região da Transilvânia?",["Hungria","Roménia","Bulgária","Sérvia"],1,"A Transilvânia é uma região histórica da Roménia."],
 ["Geografia","Qual é o deserto frio que ocupa grande parte da Mongólia e do norte da China?",["Atacama","Gobi","Kalahari","Namibe"],1,"O deserto de Gobi estende-se pela Mongólia e pela China."],
 ["Ciência","Qual é o nome do processo pelo qual um líquido passa lentamente a gás à superfície?",["Condensação","Solidificação","Evaporação","Fusão"],2,"A evaporação ocorre à superfície de um líquido."],
 ["Ciência","Que órgão produz a bílis?",["Pâncreas","Estômago","Fígado","Rim"],2,"O fígado produz a bílis, que ajuda na digestão das gorduras."],
 ["Ciência","Qual é a unidade SI de energia?",["Watt","Joule","Newton","Volt"],1,"A energia mede-se em joules no Sistema Internacional."],
 ["Ciência","Que tipo de rocha se forma pelo arrefecimento do magma?",["Sedimentar","Metamórfica","Ígnea","Calcária"],2,"As rochas ígneas formam-se quando o magma ou a lava arrefecem."],
-["Ciência","Qual é a molécula que transporta informação genética?",["ATP","ADN","Glicose","Hemoglobina"],1,"O ADN contém a informação genética dos seres vivos."],
 ["Ciência","Que planeta do Sistema Solar tem os anéis mais conhecidos?",["Marte","Saturno","Mercúrio","Vénus"],1,"Saturno é conhecido pelo seu sistema de anéis muito visível."],
 ["Ciência","Que instrumento mede a pressão atmosférica?",["Termómetro","Barómetro","Higrómetro","Anemómetro"],1,"O barómetro mede a pressão atmosférica."],
 ["Ciência","Qual é a camada da atmosfera onde ocorre a maior parte dos fenómenos meteorológicos?",["Estratosfera","Mesosfera","Troposfera","Termosfera"],2,"A maioria dos fenómenos meteorológicos ocorre na troposfera."],
@@ -383,8 +375,62 @@ const bank = [
 ["Cultura geral","Que figura geométrica tem exatamente oito lados?",["Heptágono","Octógono","Nonágono","Decágono"],1,"Um octógono tem oito lados."],
 ["Cultura geral","Qual é a cor tradicionalmente associada à pedra preciosa esmeralda?",["Azul","Verde","Vermelho","Amarelo"],1,"A esmeralda é uma variedade verde do mineral berilo."],
 ["Cultura geral","Que ave é conhecida por conseguir imitar sons e vozes humanas?",["Pinguim","Papagaio","Águia","Cegonha"],1,"Algumas espécies de papagaios conseguem imitar sons, incluindo a voz humana."],
-];
-const icons={"Todas":"✦","História":"🏛️","Arte":"🎨","Geografia":"🌍","Ciência":"🔬","Literatura":"📚","Cinema":"🎬","Música":"🎵","Tecnologia":"💻","Desporto":"⚽","Cultura geral":"💡"};
+["Países e capitais","Qual é a capital de França?",["Lyon","Marselha","Paris","Nice"],2,"Paris é a capital de França."],
+["Países e capitais","Qual é a capital de Alemanha?",["Munique","Berlim","Hamburgo","Frankfurt"],1,"Berlim é a capital da Alemanha."],
+["Países e capitais","Qual é a capital de Itália?",["Milão","Nápoles","Roma","Turim"],2,"Roma é a capital de Itália."],
+["Países e capitais","Qual é a capital de Espanha?",["Barcelona","Sevilha","Valência","Madrid"],3,"Madrid é a capital de Espanha."],
+["Países e capitais","Qual é a capital da Grécia?",["Atenas","Salónica","Patras","Heraclião"],0,"Atenas é a capital da Grécia."],
+["Países e capitais","Qual é a capital da Irlanda?",["Cork","Galway","Dublin","Limerick"],2,"Dublin é a capital da Irlanda."],
+["Países e capitais","Qual é a capital da Polónia?",["Cracóvia","Varsóvia","Gdansk","Lodz"],1,"Varsóvia é a capital da Polónia."],
+["Países e capitais","Qual é a capital da Suécia?",["Gotemburgo","Malmö","Uppsala","Estocolmo"],3,"Estocolmo é a capital da Suécia."],
+["Países e capitais","Qual é a capital da Finlândia?",["Helsínquia","Turku","Tampere","Oulu"],0,"Helsínquia é a capital da Finlândia."],
+["Países e capitais","Qual é a capital da Dinamarca?",["Aarhus","Odense","Copenhaga","Aalborg"],2,"Copenhaga é a capital da Dinamarca."],
+["Países e capitais","Qual é a capital da República Checa?",["Brno","Praga","Ostrava","Plzeň"],1,"Praga é a capital da República Checa."],
+["Países e capitais","Qual é a capital da Hungria?",["Debrecen","Szeged","Pécs","Budapeste"],3,"Budapeste é a capital da Hungria."],
+["Países e capitais","Qual é a capital da Turquia?",["Ancara","Istambul","Esmirna","Antália"],0,"Ancara é a capital da Turquia."],
+["Países e capitais","Qual é a capital do Egito?",["Alexandria","Luxor","Cairo","Gizé"],2,"O Cairo é a capital do Egito."],
+["Países e capitais","Qual é a capital do Quénia?",["Mombaça","Nairobi","Kisumu","Nakuru"],1,"Nairobi é a capital do Quénia."],
+["Países e capitais","Qual é a capital da Nigéria?",["Lagos","Kano","Ibadan","Abuja"],3,"Abuja é a capital da Nigéria."],
+["Países e capitais","Qual é a capital da Argentina?",["Buenos Aires","Córdoba","Rosário","Mendoza"],0,"Buenos Aires é a capital da Argentina."],
+["Países e capitais","Qual é a capital do Chile?",["Valparaíso","Concepción","Santiago","Antofagasta"],2,"Santiago é a capital do Chile."],
+["Países e capitais","Qual é a capital do Peru?",["Cusco","Lima","Arequipa","Trujillo"],1,"Lima é a capital do Peru."],
+["Países e capitais","Qual é a capital da Colômbia?",["Medellín","Cali","Cartagena","Bogotá"],3,"Bogotá é a capital da Colômbia."],
+["Países e capitais","Qual é a capital do México?",["Cidade do México","Guadalajara","Monterrey","Cancún"],0,"A Cidade do México é a capital do país."],
+["Países e capitais","Qual é a capital da China?",["Xangai","Pequim","Cantão","Chengdu"],1,"Pequim é a capital da China."],
+["Países e capitais","Qual é a capital da Índia?",["Mumbai","Jaipur","Nova Deli","Bangalore"],2,"Nova Deli é a capital da Índia."],
+["Países e capitais","Qual é a capital da Tailândia?",["Phuket","Chiang Mai","Pattaya","Banguecoque"],3,"Banguecoque é a capital da Tailândia."],
+["Países e capitais","Qual é a capital do Vietname?",["Hanói","Cidade de Ho Chi Minh","Da Nang","Huế"],0,"Hanói é a capital do Vietname."],
+["Países e capitais","Qual é a capital da Indonésia?",["Bali","Jacarta","Surabaya","Bandung"],1,"Jacarta é a capital da Indonésia."],
+["Países e capitais","Qual é a capital de Marrocos?",["Casablanca","Marraquexe","Rabat","Fez"],2,"Rabat é a capital de Marrocos."],
+["Países e capitais","Qual é a capital da Arábia Saudita?",["Jeddah","Meca","Medina","Riade"],3,"Riade é a capital da Arábia Saudita."],
+["Países e capitais","Qual é a capital da Islândia?",["Reiquiavique","Akureyri","Keflavík","Selfoss"],0,"Reiquiavique é a capital da Islândia."],
+["Países e capitais","Qual é a capital da Bélgica?",["Antuérpia","Bruxelas","Bruges","Gante"],1,"Bruxelas é a capital da Bélgica."],
+["Natureza e animais","Qual é o maior animal do planeta?",["Elefante-africano","Tubarão-branco","Baleia-azul","Girafa"],2,"A baleia-azul é o maior animal conhecido."],
+["Natureza e animais","Como se chama o conjunto de lobos?",["Manada","Alcateia","Cardume","Enxame"],1,"Um grupo de lobos é chamado alcateia."],
+["Natureza e animais","Qual destes animais é um anfíbio?",["Tartaruga","Cobra","Salamandra","Águia"],2,"A salamandra é um anfíbio."],
+["Natureza e animais","Qual é a árvore que produz bolotas?",["Carvalho","Pinheiro","Oliveira","Bétula"],0,"As bolotas são os frutos do carvalho."],
+["Natureza e animais","Como se chama o habitat natural dos ursos-polares?",["Savana","Deserto","Floresta tropical","Região árctica"],3,"Os ursos-polares vivem no Ártico e dependem do ambiente marinho gelado."],
+["Natureza e animais","Qual destes animais é um marsupial?",["Lobo","Canguru","Rinoceronte","Lontra"],1,"O canguru é um marsupial; as crias completam o desenvolvimento na bolsa."],
+["Natureza e animais","Que fenómeno natural é medido com a escala de Beaufort?",["Intensidade do vento","Acidez da água","Magnitude dos sismos","Temperatura"],0,"A escala de Beaufort classifica a intensidade do vento."],
+["Gastronomia","De que país é originária a paella?",["Portugal","Itália","Espanha","Grécia"],2,"A paella é um prato tradicional da região de Valência, em Espanha."],
+["Gastronomia","Qual é o ingrediente principal do húmus tradicional?",["Lentilhas","Grão-de-bico","Feijão-verde","Ervilhas"],1,"O húmus tradicional é feito principalmente com grão-de-bico."],
+["Gastronomia","Que especiaria dá ao açafrão-da-índia a sua cor amarela intensa?",["Canela","Cominhos","Pimentão-doce","Curcumina"],3,"A curcumina é o pigmento amarelo característico da curcuma."],
+["Gastronomia","De que país é tradicional o sushi?",["Japão","China","Coreia do Sul","Tailândia"],0,"O sushi é uma preparação tradicional japonesa."],
+["Matemática","Quanto é 12 ao quadrado?",["24","124","144","212"],2,"12 × 12 = 144."],
+["Matemática","Como se chama um polígono com cinco lados?",["Hexágono","Pentágono","Heptágono","Decágono"],1,"Um pentágono tem cinco lados."],
+["Matemática","Qual é o resultado de 3/4 escrito em percentagem?",["25%","50%","60%","75%"],3,"Três quartos correspondem a 75 por cento."],
+["Matemática","Qual é o único número primo que é par?",["2","4","6","8"],0,"O número 2 é o único número primo par."],
+["Matemática","Quantos graus mede a soma dos ângulos internos de um triângulo?",["90","180","270","360"],1,"A soma dos ângulos internos de um triângulo é 180 graus."],
+["Mitologia","Na mitologia grega, quem era o deus do mar?",["Ares","Apolo","Poseidon","Hermes"],2,"Poseidon era associado ao mar, aos terramotos e aos cavalos."],
+["Mitologia","Qual era o nome romano da deusa grega Atena?",["Juno","Minerva","Vénus","Diana"],1,"Minerva era a equivalente romana de Atena."],
+["Mitologia","Que herói grego realizou doze trabalhos?",["Perseu","Aquiles","Teseu","Héracles"],3,"Héracles, conhecido em Roma como Hércules, realizou os doze trabalhos."],
+["Línguas","Qual destas línguas utiliza o alfabeto cirílico como escrita principal?",["Russo","Português","Árabe","Japonês"],0,"O russo é escrito principalmente com o alfabeto cirílico."],
+["Línguas","Como se chama a língua tradicional da região da Catalunha, além do espanhol?",["Galego","Catalão","Basco","Occitano"],1,"O catalão é uma língua românica falada na Catalunha e noutras regiões."],
+["Ambiente","Que gás é o principal responsável pelo reforço do efeito de estufa causado pelas atividades humanas?",["Hélio","Oxigénio","Dióxido de carbono","Néon"],2,"O dióxido de carbono é o principal gás com efeito de estufa emitido pelas atividades humanas."],
+["Ambiente","Como se chama a energia obtida a partir do calor interno da Terra?",["Solar","Eólica","Hídrica","Geotérmica"],3,"A energia geotérmica aproveita o calor existente no interior da Terra."],
+["Ambiente","Qual destes materiais é geralmente reciclável através do ecoponto azul em Portugal?",["Papel e cartão","Vidro","Pilhas","Óleo alimentar usado"],0,"O ecoponto azul destina-se a papel e cartão."],
+;
+const icons={"Todas":"✦","História":"🏛️","Arte":"🎨","Geografia":"🌍","Ciência":"🔬","Literatura":"📚","Cinema":"🎬","Música":"🎵","Tecnologia":"💻","Desporto":"⚽","Cultura geral":"💡","Países e capitais":"🗺️","Natureza e animais":"🐾","Gastronomia":"🍽️","Matemática":"➗","Mitologia":"⚡","Línguas":"🔤","Ambiente":"🌱"};
 const $=id=>document.getElementById(id);
 let questions=[],index=0,score=0,streak=0,answered=false,correctCount=0,timerInterval=null,timeLeft=30,advanceTimeout=null;
 function stopTimer(){if(timerInterval!==null){clearInterval(timerInterval);timerInterval=null}if(advanceTimeout!==null){clearTimeout(advanceTimeout);advanceTimeout=null}}
@@ -398,7 +444,7 @@ function choose(choice){if(answered)return;stopTimer();answered=true;const q=que
 function next(){if(!answered)return;stopTimer();if(index<questions.length-1){index++;renderQuestion()}else finish()}
 function finish(){stopTimer();document.body.classList.remove("playing");$("playArea").classList.add("hidden");$("result").classList.add("show");$("finalScore").textContent=score+" pontos";const pct=Math.round(correctCount/questions.length*100);$("finalText").textContent="Acertaste "+correctCount+" de "+questions.length+" perguntas ("+pct+"%). "+(pct>=85?"Excelente cultura geral!":pct>=60?"Muito bom resultado.":pct>=40?"Boa tentativa — há sempre mais para aprender.":"Cada pergunta foi uma oportunidade para aprender. Tenta outra ronda!") }
 function goHome(){stopTimer();document.body.classList.remove("playing");$("game").classList.add("hidden");$("intro").classList.remove("hidden");$("result").classList.remove("show");$("playArea").classList.remove("hidden")}
-$("nextBtn").addEventListener("click",next);$("againBtn").addEventListener("click",startGame);$("startBtn").addEventListener("click",startGame);$("homeBtn").addEventListener("click",goHome);document.querySelectorAll('input[name="roundMode"]').forEach(r=>r.addEventListener("change",()=>{if(r.checked)$("countPicker").classList.toggle("hidden",r.value!=="custom")}));$("questionCount").max=bank.length;$("poolNote").textContent=bank.length+" perguntas únicas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa";$("questionCount").addEventListener("change",()=>{$("questionCount").value=Math.max(1,Math.min(bank.length,Number.parseInt($("questionCount").value,10)||1))});
+$("nextBtn").addEventListener("click",next);$("againBtn").addEventListener("click",startGame);$("startBtn").addEventListener("click",startGame);$("homeBtn").addEventListener("click",goHome);document.querySelectorAll('input[name="roundMode"]').forEach(r=>r.addEventListener("change",()=>{if(r.checked)$("countPicker").classList.toggle("hidden",r.value!=="custom")}));$("questionCount").max=bank.length;$("poolNote").textContent=bank.length+" perguntas únicas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa";$("poolNote").textContent=bank.length+" perguntas únicas disponíveis · 30 segundos por pergunta · 10 pontos por resposta certa";$("questionCount").addEventListener("change",()=>{$("questionCount").value=Math.max(1,Math.min(bank.length,Number.parseInt($("questionCount").value,10)||1))});
 </script>
 </body>
 </html>
